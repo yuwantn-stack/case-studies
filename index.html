@@ -457,30 +457,52 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
 }
 
 /* v3: offer + live log */
-.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
-.offer .core{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;height:100%}
-.offer h3{font-size:23px}
-.offer p{font-size:16.5px;color:var(--ink2);line-height:1.5}
-.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
-.fit .core{padding:24px 26px}
-.fit ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:12px}
-.fit li{font-size:16.5px;color:var(--ink2);padding-left:18px;position:relative;line-height:1.45}
-.fit li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sage)}
-.fit .no li::before{background:var(--clay)}
-.live{margin-top:40px;display:flex;flex-direction:column;gap:14px}
-.live .core{display:grid;grid-template-columns:118px 1fr auto;gap:22px;align-items:start;padding:22px 26px}
-.live .t{font-family:var(--mono);font-size:15px;color:var(--navy);font-weight:500;padding-top:3px}
-.live h3{font-size:21px;margin-bottom:6px}
-.live p{font-size:16px;color:var(--ink2);line-height:1.5}
-.live .tag{font-size:15px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;background:var(--sagesoft);color:var(--sage)}
-.live .tag.w{background:var(--claysoft);color:var(--clay)}
-.livestats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
-.livestats .core{padding:20px 22px}
-.livestats b{display:block;font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em;line-height:1.05}
-.livestats span{display:block;font-size:15.5px;color:var(--ink2);margin-top:6px;line-height:1.4}
+.cs-offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.cs-offer .core{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;height:100%}
+.cs-offer h3{font-size:23px}
+.cs-offer p{font-size:16.5px;color:var(--ink2);line-height:1.5}
+.cs-fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.cs-fit .core{padding:24px 26px}
+.cs-fit ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.cs-fit li{font-size:16.5px;color:var(--ink2);padding-left:18px;position:relative;line-height:1.45}
+.cs-fit li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.cs-fit .cs-not li::before{background:var(--clay)}
+.cs-live{margin-top:40px;display:flex;flex-direction:column;gap:14px}
+.cs-live .core{display:grid;grid-template-columns:118px 1fr auto;gap:22px;align-items:start;padding:22px 26px}
+.cs-live .cs-t{font-family:var(--mono);font-size:15px;color:var(--navy);font-weight:500;padding-top:3px}
+.cs-live h3{font-size:21px;margin-bottom:6px}
+.cs-live p{font-size:16px;color:var(--ink2);line-height:1.5}
+.cs-live .cs-tag{font-size:15px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;background:var(--sagesoft);color:var(--sage)}
+.cs-live .cs-tag.cs-warn{background:var(--claysoft);color:var(--clay)}
+.cs-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.cs-stats .core{padding:20px 22px}
+.cs-stats b{display:block;font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em;line-height:1.05}
+.cs-stats span{display:block;font-size:15.5px;color:var(--ink2);margin-top:6px;line-height:1.4}
 @media (max-width:900px){
-  .offer,.fit,.livestats{grid-template-columns:1fr}
-  .live .core{grid-template-columns:1fr;gap:8px}
+  .cs-offer,.cs-fit{grid-template-columns:1fr}
+  .cs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cs-live .core{grid-template-columns:1fr;gap:8px}
+  .cs-live .cs-tag{justify-self:start}
+}
+@media (max-width:900px){
+  .effort,.dsum,.after,.myasks{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:901px){
+  section{padding:112px 0}
+}
+.cs-plus{-webkit-text-stroke:.05em currentColor}
+@media (max-width:620px){
+  section{padding:60px 0}
+  .shell{padding:5px}
+  .core{padding:20px}
+  h1,h2{letter-spacing:-.012em}
+  .hero-grid,.cost,.next,.mcgrid,.vgrid{gap:28px}
+  .split{gap:8px}
+}
+@media (max-width:480px){
+  .cs-stats{gap:10px}
+  .cs-stats .core{padding:16px}
+  .cs-stats b{font-size:27px}
 }
 </style>
 </head>
@@ -501,7 +523,7 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow reveal"><i></i>Live case study · 08.12.26 10:30 PM · v3</span>
+      <span class="eyebrow reveal"><i></i>Live case study · 09.12.26 · v4</span>
       <h1 class="reveal d1">A private <em>agentic workforce</em> for one family. Run from one laptop.</h1>
       <p class="lede reveal d2">One pitch, for HNI families only: a team of AI agents that works for your household and your business, in your languages, on your own machine. This page is the live proof. Since 4 December it has run my mother's 30-year Mumbai brokerage, our family group and my own move out of a rented flat. Every number below comes from the logs. The latest entry is from tonight.</p>
       <div class="meta reveal d3">
@@ -534,18 +556,18 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
     <span class="eyebrow reveal"><i></i>The offer · one pitch</span>
     <h2 class="reveal d1" style="max-width:22ch">A chief of staff that never sleeps, with a <em>team</em> behind it.</h2>
     <div class="prose reveal d2"><p>Most families with real money run it on WhatsApp, a CA, a few brokers and one tired relative. The workforce sits in the middle: it reads everything, does the maths in code, drafts in each person's language and asks before anything leaves the house.</p></div>
-    <div class="offer">
+    <div class="cs-offer">
       <div class="shell reveal"><div class="core"><span class="label">Reads</span><h3>Every group, every morning</h3><p>Broker groups, family chats, statements, leases. 984 posts read and matched before breakfast on 8 Dec, in 16.8 minutes.</p></div></div>
       <div class="shell reveal d1"><div class="core"><span class="label">Decides with you</span><h3>Options, not opinions</h3><p>Three or more options, each with the money computed in code and a practicality score. You pick. Nothing is sent to an outsider without a yes.</p></div></div>
       <div class="shell reveal d2"><div class="core"><span class="label">Speaks for you</span><h3>In each person's language</h3><p>A Gujarati voice brief for a parent, English options for another, a short Hinglish note to friends. Same facts, three registers.</p></div></div>
     </div>
-    <div class="fit">
+    <div class="cs-fit">
       <div class="shell reveal"><div class="core"><span class="label">Built for</span><ul>
         <li>Families with property, a running business and too many WhatsApp groups.</li>
         <li>Owners who want their data on their own laptop, not a vendor's cloud.</li>
         <li>People who decide fast but hate typing: the median ask here is a few words.</li>
       </ul></div></div>
-      <div class="shell no reveal d1"><div class="core"><span class="label">Not for</span><ul>
+      <div class="shell cs-not reveal d1"><div class="core"><span class="label">Not for</span><ul>
         <li>Anyone who wants an app to tap. This is a team you talk to.</li>
         <li>Fully hands-off money moves. Payments, cards and passwords stay human, by design.</li>
         <li>Mass outreach. Every message to a person passes a pace, burst and night check.</li>
@@ -559,20 +581,20 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
     <span class="eyebrow reveal"><i></i>Live log · Tuesday 8 Dec 2026</span>
     <h2 class="reveal d1" style="max-width:24ch">One day, logged. Including what <em>broke</em>.</h2>
     <div class="prose reveal d2"><p>Names of family, friends, brokers and the landlord are left out. Times and amounts are from the send log and the code that did the maths.</p></div>
-    <div class="livestats">
+    <div class="cs-stats">
       <div class="shell reveal"><div class="core"><b class="num">51</b><span>messages and files sent by agents across the day, each one logged with who approved it.</span></div></div>
       <div class="shell reveal d1"><div class="core"><b class="num">2</b><span>Gujarati audio briefs to my mother: morning and evening.</span></div></div>
       <div class="shell reveal d2"><div class="core"><b class="num">₹12,350</b><span>the most one option saves on a ₹150,000 deposit, against the landlord's ask.</span></div></div>
       <div class="shell reveal d3"><div class="core"><b class="num">≈ US$0.6</b><span>model spend for both briefs together.</span></div></div>
     </div>
-    <div class="live">
-      <div class="shell reveal"><div class="core"><span class="t">7:31 AM</span><div><h3>The scheduled brief stalled</h3><p>The 7:30 run asked for a browser approval nobody was awake to give, so it read nothing and sent nothing. That is the safe failure. Root cause found by noon: every run starts fresh, and this task ran in a mode that asks. The fix is one setting, and it is the owner's to click.</p></div><span class="tag w">failed safe</span></div></div>
-      <div class="shell reveal d1"><div class="core"><span class="t">9:52 AM</span><div><h3>Brief rebuilt and sent anyway</h3><p>On a five-word ask from me: 239 chats read, 984 broker posts matched against her open requirements, a 1 minute 28 second Gujarati audio, checked by speech-to-text against the script, then sent.</p></div><span class="tag">done</span></div></div>
-      <div class="shell reveal d2"><div class="core"><span class="t">6:48 PM</span><div><h3>An evening edition</h3><p>Two words from me: "Gujju audio". 955 new posts since the morning, two shops that fit a buyer's budget, two people waiting on her reply. Morning files untouched; the evening ones are new versions.</p></div><span class="tag">done</span></div></div>
-      <div class="shell reveal"><div class="core"><span class="t">7:20 PM</span><div><h3>A budget number, corrected in the open</h3><p>The agent had reported the model balance as nearly empty. A live check showed it wrong. It said so, showed the real figure, and raised a spending cap only after a one-tap yes.</p></div><span class="tag">done</span></div></div>
-      <div class="shell reveal d1"><div class="core"><span class="t">8:27 PM</span><div><h3>A landlord wanted ₹50,000 first</h3><p>The agent read the lease photos (rent, deposit, the clause that says dues come out of the deposit) and the chat history, then sent my father three options: ₹100,000, ₹105,000, ₹110,000 or ₹112,350 back, each with the exact message to the landlord. English for him, Gujarati for my mother, a chart for both.</p></div><span class="tag">done</span></div></div>
-      <div class="shell reveal d2"><div class="core"><span class="t">8:56 PM</span><div><h3>Friends asked, in their register</h3><p>A short Hinglish note to two friends. One answered in 6 minutes: actual bills, cut from the deposit. A former flatmate added a point the agent had missed. Both inputs went back to the family group within the hour.</p></div><span class="tag">done</span></div></div>
-      <div class="shell reveal"><div class="core"><span class="t">9:58 PM</span><div><h3>Night rule: the agent stopped reading</h3><p>No pick from my father yet, and no lease PDF. Nothing went to the landlord. Chats are not read from 10 PM to 4 AM unless I ask in the last 30 minutes.</p></div><span class="tag w">waiting on a human</span></div></div>
+    <div class="cs-live">
+      <div class="shell reveal"><div class="core"><span class="cs-t">7:31 AM</span><div><h3>The scheduled brief stalled</h3><p>The 7:30 run asked for a browser approval nobody was awake to give, so it read nothing and sent nothing. That is the safe failure. Root cause found by noon: every run starts fresh, and this task ran in a mode that asks. The fix is one setting, and it is the owner's to click.</p></div><span class="cs-tag cs-warn">failed safe</span></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="cs-t">9:52 AM</span><div><h3>Brief rebuilt and sent anyway</h3><p>On a five-word ask from me: 239 chats read, 984 broker posts matched against her open requirements, a 1 minute 28 second Gujarati audio, checked by speech-to-text against the script, then sent.</p></div><span class="cs-tag">done</span></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="cs-t">6:48 PM</span><div><h3>An evening edition</h3><p>Two words from me: "Gujju audio". 955 new posts since the morning, two shops that fit a buyer's budget, two people waiting on her reply. Morning files untouched; the evening ones are new versions.</p></div><span class="cs-tag">done</span></div></div>
+      <div class="shell reveal"><div class="core"><span class="cs-t">7:20 PM</span><div><h3>A budget number, corrected in the open</h3><p>The agent had reported the model balance as nearly empty. A live check showed it wrong. It said so, showed the real figure, and raised a spending cap only after a one-tap yes.</p></div><span class="cs-tag">done</span></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="cs-t">8:27 PM</span><div><h3>A landlord wanted ₹50,000 first</h3><p>The agent read the lease photos (rent, deposit, the clause that says dues come out of the deposit) and the chat history, then sent my father three options: ₹100,000, ₹105,000, ₹110,000 or ₹112,350 back, each with the exact message to the landlord. English for him, Gujarati for my mother, a chart for both.</p></div><span class="cs-tag">done</span></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="cs-t">8:56 PM</span><div><h3>Friends asked, in their register</h3><p>A short Hinglish note to two friends. One answered in 6 minutes: actual bills, cut from the deposit. A former flatmate added a point the agent had missed. Both inputs went back to the family group within the hour.</p></div><span class="cs-tag">done</span></div></div>
+      <div class="shell reveal"><div class="core"><span class="cs-t">9:58 PM</span><div><h3>Night rule: the agent stopped reading</h3><p>No pick from my father yet, and no lease PDF. Nothing went to the landlord. Chats are not read from 10 PM to 4 AM unless I ask in the last 30 minutes.</p></div><span class="cs-tag cs-warn">waiting on a human</span></div></div>
     </div>
     <div class="shell notzero reveal" style="margin-top:22px"><div class="core">
       <span class="label">What the guards did today</span>
@@ -871,7 +893,7 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
     <div class="insights">
       <div class="shell reveal"><div class="core"><div class="stat num">11 : 1</div><p>Listing posts to requirement posts. Buyers are the scarce side, so the broker who holds the buyers holds the deal.</p></div></div>
       <div class="shell reveal d1"><div class="core"><div class="stat num">97%</div><p>of one Kandivali group's 758 posts were repeats. Her ten noisiest groups were muted, on her yes, the same morning.</p></div></div>
-      <div class="shell reveal"><div class="core"><div class="stat num">+9%</div><p>Borivali West 2 BHK resale asks over Kandivali West: ₹33,333 against ₹30,545 per carpet sq ft (65 and 94 quotes).</p></div></div>
+      <div class="shell reveal"><div class="core"><div class="stat num"><span class="cs-plus">+</span>9%</div><p>Borivali West 2 BHK resale asks over Kandivali West: ₹33,333 against ₹30,545 per carpet sq ft (65 and 94 quotes).</p></div></div>
       <div class="shell reveal d1"><div class="core"><div class="stat num">19 : 1</div><p>Malad shop-sale listings to shop-sale buyers. Oversupplied. Borivali shop rent sits at 3 : 1.</p></div></div>
     </div>
     <p class="small reveal" style="margin-top:14px">WhatsApp prices are asking quotes, not closed deals. The model treats them that way, and every guess sits in an assumption register that the team tests.</p>
