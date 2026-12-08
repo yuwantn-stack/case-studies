@@ -586,6 +586,25 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
   .cs-stats .core{padding:16px}
   .cs-stats b{font-size:27px}
 }
+
+/* v6: Fable non-blockers */
+.legend{row-gap:8px}
+#cost .wrap>.shell .cbar:last-child{border-bottom:0}
+.effort{align-items:stretch}
+.cs-effl{display:flex;flex-direction:column;min-width:0}
+.cs-effr{display:flex;flex-direction:column;min-width:0}
+.cs-effr .days{flex:1;display:flex;flex-direction:column}
+.cs-effr .days .core{flex:1;display:flex;flex-direction:column}
+.cs-effr .days .dbar{flex:1;align-content:center}
+.slegend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.slegend span{display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.slegend i{flex:none;margin-top:.33em}
+@media (max-width:900px){
+  .effort{gap:24px}
+  .cs-effl,.cs-effr{display:contents}
+  .effort .lever{order:1}.cs-effr>.reveal:first-child{order:2}.effort .days{order:3;margin-top:0!important}.effort .estats{order:4;margin-top:0}
+}
+@media (min-width:621px){#cost .wrap>.shell .cbar{grid-template-columns:minmax(0,240px) minmax(0,1fr) 64px}}
 </style>
 </head>
 <body>
@@ -606,7 +625,7 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow reveal"><i></i>Live case study · 09.12.26 · v5</span>
+      <span class="eyebrow reveal"><i></i>Live case study · 09.12.26 · v7</span>
       <h1 class="reveal d1">A private <em>agentic workforce</em> for one family. Run from one laptop.</h1>
       <p class="lede reveal d2">One pitch, for HNI families only: a team of AI agents that works for your household and your business, in your languages, on your own machine. This page is the live proof. Since 4 December it has run my mother's 30-year Mumbai brokerage, our family group and my own move out of a rented flat. Every number below comes from the logs. The latest entry is from tonight.</p>
       <div class="meta reveal d3">
@@ -726,6 +745,7 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
     <h2 class="reveal d1" style="max-width:22ch">2,151 words from me. 3,844 actions from <em>Claude</em>.</h2>
     <div class="prose reveal d2"><p>Over three days I typed about as much as two long emails. 44% of my messages were five words or fewer, and 14 were just "go". The reading, writing, voicing, filming, checking and sending ran without me. My part shrank every day.</p></div>
     <div class="effort">
+      <div class="cs-effl">
       <div class="shell lever reveal"><div class="core">
         <span class="label">The lever: a small push on a long arm lifts a heavy load</span>
         <svg viewBox="0 0 640 280" role="img" aria-label="A lever: a tiny block on the long arm lifts a tall stack on the short arm">
@@ -742,7 +762,12 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
           <div class="r"><b class="num">3,844</b><span>actions by Claude and its helpers: reading files, running code, calling models, sending.</span></div>
         </div>
       </div></div>
-      <div>
+        <div class="estats">
+          <div class="shell reveal"><div class="core"><b class="num">41</b><span>messages and files delivered: 30 in the firm's own group, 11 to her directly.</span></div></div>
+          <div class="shell reveal d1"><div class="core"><b class="num">29 of 41</b><span>Claude sessions on this work ran with no message from a human.</span></div></div>
+        </div>
+      </div>
+      <div class="cs-effr">
         <div class="reveal"><span class="label" style="display:block;margin-bottom:14px">For every message or tap from me</span>
           <div class="ratio num">38<small> actions by Claude</small></div>
           <p class="statp">3,844 actions against my 68 messages and 32 pop-up answers. Separately, 3,416 calls went to cheap models on OpenRouter.</p>
@@ -754,17 +779,13 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
           <div class="dbar"><span class="dd">5 Dec</span><div class="tk"><span class="tr"><span class="fi m" style="--v:0.126;display:block"></span></span><span class="v">6 min</span></div><div class="tk"><span class="tr"><span class="fi a" style="--v:0.394;display:block"></span></span><span class="v">919</span></div></div>
           <div class="dbar"><span class="dd">6 Dec</span><div class="tk"><span class="tr"><span class="fi m" style="--v:0.024;display:block"></span></span><span class="v">1 min</span></div><div class="tk"><span class="tr"><span class="fi a" style="--v:0.253;display:block"></span></span><span class="v">591</span></div></div>
         </div></div>
-        <div class="estats">
-          <div class="shell reveal"><div class="core"><b class="num">41</b><span>messages and files delivered: 30 in the firm's own group, 11 to her directly.</span></div></div>
-          <div class="shell reveal d1"><div class="core"><b class="num">29 of 41</b><span>Claude sessions on this work ran with no message from a human.</span></div></div>
-        </div>
       </div>
     </div>
 
     <div class="myasks">
-      <div class="shell reveal"><div class="core"><span class="label">04 Dec · 7:10 AM · 17 words from me</span><q>Prepare a briefing audio in Gujurati in the style in an entertaining &amp; engaging way for her</q><p>16 minutes later, a Gujarati audio brief was on her phone.</p></div></div>
-      <div class="shell reveal d1"><div class="core"><span class="label">05 Dec · 7:59 PM · 13 words from me</span><q>make mom do it herself step  by step 1 step at a time</q><p>A one-step-at-a-time guide in her own group. Claude coaches; she forwards. Step 1 is still waiting.</p></div></div>
-      <div class="shell reveal d2"><div class="core"><span class="label">06 Dec · 10:38 AM · 10 words from me</span><q>find 5 opportunities where deals can be made and monetized</q><p>33 minutes later, five deals in a Gujarati voice note, each with an owner on the team.</p></div></div>
+      <div class="shell reveal"><div class="core"><span class="label">04 Dec · 7:10 AM · 17 words from&nbsp;me</span><q>Prepare a briefing audio in Gujurati in the style in an entertaining &amp; engaging way for her</q><p>16 minutes later, a Gujarati audio brief was on her phone.</p></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="label">05 Dec · 7:59 PM · 13 words from&nbsp;me</span><q>make mom do it herself step  by step 1 step at a time</q><p>A one-step-at-a-time guide in her own group. Claude coaches; she forwards. Step 1 is still waiting.</p></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="label">06 Dec · 10:38 AM · 10 words from&nbsp;me</span><q>find 5 opportunities where deals can be made and monetized</q><p>33 minutes later, five deals in a Gujarati voice note, each with an owner on the team.</p></div></div>
     </div>
 
     <div class="shell notzero reveal"><div class="core">
@@ -1181,25 +1202,25 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
   <div class="wrap">
     <span class="eyebrow reveal"><i></i>10 · What it cost</span>
     <h2 class="reveal d1" style="max-width:22ch">Less than a dinner out, for three days. Day one was 75% of it, and most of that went on <em>reading</em>.</h2>
-    <div class="shell reveal" style="margin-top:36px;max-width:760px"><div class="core">
+    <div class="shell reveal" style="margin-top:36px"><div class="core">
       <span class="label">Model spend by day · share of the three days</span>
-      <div class="cbar"><div class="n">4 Dec<span>market read, voice, the ad</span></div><div class="tr"><div class="fi read" style="--v:1.000"></div></div><div class="v">75%</div></div>
-      <div class="cbar"><div class="n">5 Dec<span>marketing loop</span></div><div class="tr"><div class="fi read" style="--v:0.289"></div></div><div class="v">22%</div></div>
-      <div class="cbar"><div class="n">6 Dec<span>five-deal scan</span></div><div class="tr"><div class="fi read" style="--v:0.051"></div></div><div class="v">4%</div></div>
+      <div class="cbar"><div class="n">4 Dec<span>market read, voice, the ad</span></div><div class="tr"><div class="fi read" style="--v:0.746"></div></div><div class="v">75%</div></div>
+      <div class="cbar"><div class="n">5 Dec<span>marketing loop</span></div><div class="tr"><div class="fi read" style="--v:0.216"></div></div><div class="v">21%</div></div>
+      <div class="cbar"><div class="n">6 Dec<span>five-deal scan</span></div><div class="tr"><div class="fi read" style="--v:0.038"></div></div><div class="v">4%</div></div>
     </div></div>
     <div class="cost">
       <div class="reveal">
         <span class="label">Day one, by model · share of the day</span>
         <div class="split2" aria-hidden="true"><i style="width:56%;background:var(--navy)"></i><i style="width:44%;background:var(--clay)"></i></div>
         <div class="legend" style="margin-bottom:12px"><span><i style="background:var(--navy);border-radius:3px"></i>Reading the market: 56%</span><span><i style="background:var(--clay);border-radius:3px"></i>Voice and video: 44%</span></div>
-        <div class="cbar"><div class="n">DeepSeek V4.1 Flash<span>one-month deep read</span></div><div class="tr"><div class="fi read" style="--v:1"></div></div><div class="v">29%</div></div>
-        <div class="cbar"><div class="n">Veo 3.1 Fast<span>7 clip renders</span></div><div class="tr"><div class="fi make" style="--v:.802"></div></div><div class="v">24%</div></div>
-        <div class="cbar"><div class="n">Qwen3-235B<span>field extraction</span></div><div class="tr"><div class="fi read" style="--v:.760"></div></div><div class="v">22%</div></div>
-        <div class="cbar"><div class="n">ElevenLabs v4<span>every voice, 4 languages</span></div><div class="tr"><div class="fi make" style="--v:.681"></div></div><div class="v">20%</div></div>
-        <div class="cbar"><div class="n">Jev 1.13<span>sorting, millions of tokens</span></div><div class="tr"><div class="fi read" style="--v:.105"></div></div><div class="v">3%</div></div>
-        <div class="cbar"><div class="n">DeepSeek V3.2<span>people summaries</span></div><div class="tr"><div class="fi read" style="--v:.047"></div></div><div class="v">1%</div></div>
-        <div class="cbar"><div class="n">Lyria 3<span>music bed</span></div><div class="tr"><div class="fi make" style="--v:.011"></div></div><div class="v">&lt;1%</div></div>
-        <div class="cbar"><div class="n">Scribe v2<span>listening checks</span></div><div class="tr"><div class="fi make" style="--v:.006"></div></div><div class="v">&lt;1%</div></div>
+        <div class="cbar"><div class="n">DeepSeek V4.1 Flash<span>one-month deep read</span></div><div class="tr"><div class="fi read" style="--v:0.293"></div></div><div class="v">29%</div></div>
+        <div class="cbar"><div class="n">Veo 3.1 Fast<span>7 clip renders</span></div><div class="tr"><div class="fi make" style="--v:0.235"></div></div><div class="v">24%</div></div>
+        <div class="cbar"><div class="n">Qwen3-235B<span>field extraction</span></div><div class="tr"><div class="fi read" style="--v:0.223"></div></div><div class="v">22%</div></div>
+        <div class="cbar"><div class="n">ElevenLabs v4<span>every voice, 4 languages</span></div><div class="tr"><div class="fi make" style="--v:0.200"></div></div><div class="v">20%</div></div>
+        <div class="cbar"><div class="n">Jev 1.13<span>sorting, millions of tokens</span></div><div class="tr"><div class="fi read" style="--v:0.031"></div></div><div class="v">3%</div></div>
+        <div class="cbar"><div class="n">DeepSeek V3.2<span>people summaries</span></div><div class="tr"><div class="fi read" style="--v:0.013"></div></div><div class="v">1%</div></div>
+        <div class="cbar"><div class="n">Lyria 3<span>music bed</span></div><div class="tr"><div class="fi make" style="--v:0.003"></div></div><div class="v">&lt;1%</div></div>
+        <div class="cbar"><div class="n">Scribe v2<span>listening checks</span></div><div class="tr"><div class="fi make" style="--v:0.002"></div></div><div class="v">&lt;1%</div></div>
         <div class="ctot"><span>Total, 3,006 ledger lines</span><b class="num">≈ 1 lunch</b></div>
       </div>
       <div class="reveal d1">
@@ -1214,7 +1235,7 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
               <tr><td>Plan videos, 3 languages</td><td class="r">9%</td></tr>
               <tr><td>Gujarati briefs and checks</td><td class="r">9%</td></tr>
               <tr><td>Daily brief test run</td><td class="r">3%</td></tr>
-              <tr><td>People lane</td><td class="r">1%</td></tr>
+              <tr><td>People lane</td><td class="r">2%</td></tr>
               <tr><td><b>Total</b></td><td class="r"><b>100%</b></td></tr>
             </tbody>
           </table>
@@ -1283,7 +1304,7 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
       <p class="big">Built with Claude Code.</p>
       <p class="small" style="max-width:56ch">Every number here was counted by scripts from the project's own session transcripts, run logs and spend ledger, 04 to 08 December 2026. Family, client and broker names are left out on purpose. Market figures are asking quotes from WhatsApp, not closed deals.</p>
     </div>
-    <p class="stamp">09.12.26 02:04 AM | Agentic Workforce [v5]</p>
+    <p class="stamp">09.12.26 03:16 AM | Agentic Workforce [v7]</p>
   </div>
 </footer>
 
