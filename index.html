@@ -502,6 +502,62 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
 .meta{max-width:720px;grid-template-columns:auto auto auto;justify-content:start;column-gap:44px}
 .meta b{white-space:nowrap}
 @media (max-width:620px){.meta{grid-template-columns:minmax(0,1fr)}}
+/* v5: intellectual leverage */
+.cs-lev{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start;margin-top:8px}
+.cs-levl .prose p+p{margin-top:12px}
+.cs-asks{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.cs-ask{font:inherit;text-align:left;cursor:pointer;border:0;border-radius:18px;padding:14px 18px;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2);display:flex;flex-direction:column;gap:4px;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .5s var(--ease)}
+.cs-ask:hover{box-shadow:inset 0 0 0 1px var(--navy)}
+.cs-ask:active{transform:scale(.985)}
+.cs-ask:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.cs-ask .cs-q{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.3}
+.cs-ask .cs-w{font-size:15px;color:var(--ink2)}
+.cs-ask[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:none}
+.cs-ask[aria-pressed="true"] .cs-w{color:#DCE4FA}
+.cs-flow{position:relative;display:flex;flex-direction:column;gap:14px}
+.cs-flow::before{content:"";position:absolute;left:50%;top:24px;bottom:120px;width:2px;transform:translateX(-1px);background:linear-gradient(var(--navy),rgba(27,54,135,.12));z-index:0}
+.cs-flow>*{position:relative;z-index:1}
+.cs-you{align-self:center;text-align:center;background:var(--paper);border-radius:22px;padding:14px 22px;box-shadow:inset 0 0 0 1px var(--hair2);max-width:420px}
+.cs-youq{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.3;margin:4px 0 6px}
+.cs-youw{font-size:15px;color:var(--ink2)}
+.cs-youw b{color:var(--navy);font-size:18px;font-family:var(--serif)}
+.cs-zone{background:var(--paper);border-radius:20px;padding:16px 18px;box-shadow:inset 0 0 0 1px var(--navy),0 18px 40px -30px rgba(27,54,135,.5);transition:transform .6s var(--ease),opacity .6s var(--ease)}
+.cs-zone.cs-off{background:var(--bg);box-shadow:inset 0 0 0 1px var(--hair2);border:1px dashed rgba(23,20,15,.18)}
+.cs-zh{display:flex;align-items:center;gap:8px}
+.cs-zh b{font-size:15px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:var(--navy)}
+.cs-off .cs-zh b{color:var(--ink2)}
+.cs-dot{width:9px;height:9px;border-radius:50%;background:var(--navy);flex:none}
+.cs-off .cs-dot{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink2)}
+.cs-zd{font-size:15px;color:var(--ink2);margin-top:4px;line-height:1.4}
+.cs-zt{font-size:16px;color:var(--ink);margin-top:8px;line-height:1.45}
+.cs-off .cs-zt{color:var(--ink2);font-style:italic}
+.cs-zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cs-landed{background:var(--navy);color:#fff;border-radius:22px;padding:18px 22px}
+.cs-landed .label{color:#DCE4FA}
+.cs-lt{font-family:var(--serif);font-size:21px;line-height:1.3;margin-top:6px}
+.cs-levstats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px}
+.cs-levstats[data-n="2"]{--n:2}.cs-levstats[data-n="3"]{--n:3}.cs-levstats[data-n="4"]{--n:4}
+.cs-levstats div{background:var(--paper);border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--hair2)}
+.cs-levstats b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
+.cs-levstats span{display:block;font-size:15px;color:var(--ink2);margin-top:4px;line-height:1.35}
+.cs-ratio{font-size:16px;color:var(--navy);font-weight:600;text-wrap:balance}
+.cs-ratio:empty{display:none}
+.cs-nudge{margin-top:44px;max-width:60ch;font-family:var(--serif);font-size:22px;line-height:1.35;color:var(--ink);border-top:1px solid var(--hair2);padding-top:22px}
+.cs-swap{opacity:0;transform:translateY(8px)}
+@media (prefers-reduced-motion:reduce){.cs-zone,.cs-ask{transition:none}.cs-swap{transform:none}}
+@media (max-width:900px){
+  .cs-lev{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media (max-width:620px){
+  .cs-zones{grid-template-columns:minmax(0,1fr)}
+  .cs-flow::before{display:none}
+  .cs-levstats[data-n="4"]{--n:2}
+  .cs-levstats b{font-size:22px}
+  .cs-you{align-self:stretch;text-align:left}
+  .cs-nudge{font-size:19px}
+  .cs-ask .cs-q{font-size:17px}
+}
+
 .reply .rp{white-space:nowrap}
 .tli time{white-space:nowrap}
 .tli{grid-template-columns:80px 24px minmax(0,1fr)}
@@ -538,6 +594,7 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
   <a class="mark" href="#top">Agentic Workforce</a>
   <span class="links">
     <a class="l" href="#offer">Offer</a>
+    <a class="l" href="#leverage">Leverage</a>
     <a class="l" href="#live">Live 8 Dec</a>
     <a class="l" href="#effort">Effort</a>
     <a class="l" href="#decisions">Decisions</a>
@@ -549,7 +606,7 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow reveal"><i></i>Live case study · 09.12.26 · v4</span>
+      <span class="eyebrow reveal"><i></i>Live case study · 09.12.26 · v5</span>
       <h1 class="reveal d1">A private <em>agentic workforce</em> for one family. Run from one laptop.</h1>
       <p class="lede reveal d2">One pitch, for HNI families only: a team of AI agents that works for your household and your business, in your languages, on your own machine. This page is the live proof. Since 4 December it has run my mother's 30-year Mumbai brokerage, our family group and my own move out of a rented flat. Every number below comes from the logs. The latest entry is from tonight.</p>
       <div class="meta reveal d3">
@@ -599,6 +656,36 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
         <li>Mass outreach. Every message to a person passes a pace, burst and night check.</li>
       </ul></div></div>
     </div>
+  </div>
+</section>
+
+
+<section id="leverage">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>Intellectual leverage</span>
+    <h2 class="reveal d1" style="max-width:20ch">I write one sentence. A <em>team</em> does the rest.</h2>
+    <div class="cs-lev">
+      <div class="cs-levl">
+        <div class="prose reveal d2"><p>The leverage is not typing speed. It is design: which agents exist, which zone each one works in, and who checks whom. I set that up once. After that, my part is a sentence, and a yes or a no.</p><p>Pick one of my real asks for my mother's brokerage and follow it through the zones.</p></div>
+        <div class="cs-asks reveal d2" role="group" aria-label="Pick one of my asks">
+        <button type="button" class="cs-ask" data-ask="gujju" aria-pressed="true"><span class="cs-q">&ldquo;Gujju audio&rdquo;</span><span class="cs-w">2 words · 8 Dec · evening</span></button>
+        <button type="button" class="cs-ask" data-ask="deals" aria-pressed="false"><span class="cs-q">&ldquo;find 5 opportunities where deals can be made and monetized&rdquo;</span><span class="cs-w">10 words · 6 Dec · 10:38 AM</span></button>
+        <button type="button" class="cs-ask" data-ask="coach" aria-pressed="false"><span class="cs-q">&ldquo;make mom do it herself step by step 1 step at a time&rdquo;</span><span class="cs-w">13 words · 5 Dec · 7:59 PM</span></button>
+        <button type="button" class="cs-ask" data-ask="brief" aria-pressed="false"><span class="cs-q">&ldquo;Prepare a briefing audio in Gujurati in the style in an entertaining &amp; engaging way for her&rdquo;</span><span class="cs-w">17 words · 4 Dec · 7:10 AM</span></button>
+        </div>
+      </div>
+      <div class="cs-flow reveal d1" aria-live="polite">
+        <div class="cs-you"><span class="label">Me</span><p class="cs-youq">&ldquo;Gujju audio&rdquo;</p><span class="cs-youw"><b class="num">2</b> words</span></div>
+        <div class="cs-zone cs-orch" data-zone="orch"><div class="cs-zh"><span class="cs-dot"></span><b>Orchestrator</b></div><p class="cs-zd">The smart model. Plans, splits the work, reads what matters in full.</p><p class="cs-zt">Planned an evening edition and left the morning files untouched.</p></div>
+        <div class="cs-zones">
+          <div class="cs-zone" data-zone="read"><div class="cs-zh"><span class="cs-dot"></span><b>Readers</b></div><p class="cs-zd">Cheap open-weight models and code. They read at volume.</p><p class="cs-zt">Read the 955 broker posts that landed since the morning, against her open requirements.</p></div><div class="cs-zone" data-zone="make"><div class="cs-zh"><span class="cs-dot"></span><b>Makers</b></div><p class="cs-zd">Scripts, Gujarati voice, video.</p><p class="cs-zt">Wrote the Gujarati script and voiced it.</p></div><div class="cs-zone" data-zone="check"><div class="cs-zh"><span class="cs-dot"></span><b>Checkers</b></div><p class="cs-zd">Code counts, a second model judges, speech-to-text listens back.</p><p class="cs-zt">Speech-to-text listened to the end of the file before it went out.</p></div><div class="cs-zone" data-zone="guard"><div class="cs-zh"><span class="cs-dot"></span><b>Guards</b></div><p class="cs-zd">Rules in code: caps, pace, night hours, approvals.</p><p class="cs-zt">Sent from my number, logged with who approved it.</p></div>
+        </div>
+        <div class="cs-landed"><span class="label">Landed</span><p class="cs-lt">An evening brief in Gujarati: two shops that fit a buyer&#x27;s budget, two people waiting on her reply.</p></div>
+        <div class="cs-levstats" data-n="3"><div><b class="num">2</b><span>my words</span></div><div><b class="num">955</b><span>new broker posts read</span></div><div><b class="num">6:48 PM</b><span>brief on her phone</span></div></div>
+        <p class="cs-ratio">478 posts read for every word I typed.</p>
+      </div>
+    </div>
+    <p class="cs-nudge reveal">Where would this break for your family, or your business? If this page reached you on WhatsApp, the reply button is the contact form.</p>
   </div>
 </section>
 
@@ -1196,7 +1283,7 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
       <p class="big">Built with Claude Code.</p>
       <p class="small" style="max-width:56ch">Every number here was counted by scripts from the project's own session transcripts, run logs and spend ledger, 04 to 08 December 2026. Family, client and broker names are left out on purpose. Market figures are asking quotes from WhatsApp, not closed deals.</p>
     </div>
-    <p class="stamp">09.12.26 01:21 AM | Agentic Workforce [v4]</p>
+    <p class="stamp">09.12.26 02:04 AM | Agentic Workforce [v5]</p>
   </div>
 </footer>
 
@@ -1232,6 +1319,39 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
     var l=b.getAttribute('data-lang');document.querySelectorAll('[data-lang]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
     v.poster=src[l][1];v.src=src[l][0];v.setAttribute('aria-label','Property ad made by Claude, '+(l==='en'?'English':'Gujarati')+' version');var p=v.play();if(p&&p.catch)p.catch(function(){});});});
   snd.addEventListener('click',function(){v.muted=!v.muted;snd.setAttribute('aria-pressed',v.muted?'false':'true');snd.textContent=v.muted?'Sound on':'Sound off';if(!v.muted){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}});
+})();
+</script>
+
+<script>
+(function(){
+  var ASKS = [{"id": "gujju", "words": 2, "text": "Gujju audio", "zones": {"orch": "Planned an evening edition and left the morning files untouched.", "read": "Read the 955 broker posts that landed since the morning, against her open requirements.", "make": "Wrote the Gujarati script and voiced it.", "check": "Speech-to-text listened to the end of the file before it went out.", "guard": "Sent from my number, logged with who approved it."}, "landed": "An evening brief in Gujarati: two shops that fit a buyer's budget, two people waiting on her reply.", "stats": [["2", "my words"], ["955", "new broker posts read"], ["6:48 PM", "brief on her phone"]], "ratio": "478 posts read for every word I typed."}, {"id": "deals", "words": 10, "text": "find 5 opportunities where deals can be made and monetized", "zones": {"orch": "Read every finalist post in full, because the cheap judge was confidently wrong more than once.", "read": "Qwen3-235B pulled 16,178 listings and requests out of 9,270 fresh messages plus 45 days of history.", "make": "A 3-minute Gujarati voice note, with an owner named for each deal.", "check": "Code matched area, size and price. DeepSeek V3.2 judged each pair. Two posts quoting different rents for one flat became a question, not a guess.", "guard": "Calls and visits stay with her team. Claude drafts; it does not dial."}, "landed": "Five deals worth a call today, 33 minutes after the ask.", "stats": [["10", "my words"], ["16,178", "listings and requests sorted"], ["33 min", "until it landed"], ["US$0.61", "model spend"]], "ratio": "1,618 listings and requests sorted for every word I typed."}, {"id": "coach", "words": 13, "text": "make mom do it herself step by step 1 step at a time", "zones": {"orch": "Switched the job from doing to coaching.", "read": null, "make": "A one-step-at-a-time guide, in her own group.", "check": null, "guard": "Claude coaches; it does not post. She forwards."}, "landed": "Step 1 is still waiting. The last mile is human.", "stats": [["13", "my words"], ["3 steps", "sent one at a time"]], "ratio": ""}, {"id": "brief", "words": 17, "text": "Prepare a briefing audio in Gujurati in the style in an entertaining & engaging way for her", "zones": {"orch": "Turned the morning's reading into ten ideas for her.", "read": "Three cheap-model lanes had already read her market, her people and her rules.", "make": "A Gujarati script and voice, in her register.", "check": "No listen-back yet. A hidden length limit cut the audio at 2 min 24 s. This is the bug that added the speech-to-text check.", "guard": "Her history was read without opening a single chat, so not one blue tick changed on her phone."}, "landed": "The first Gujarati brief, on her phone 16 minutes later. She heard 3 of 10 ideas; the next brief recapped the rest.", "stats": [["17", "my words"], ["16 min", "until it landed"], ["3 of 10", "ideas she heard"]], "ratio": ""}];
+  var flow = document.querySelector('#leverage .cs-flow'); if(!flow) return;
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function render(a){
+    flow.querySelector('.cs-youq').textContent = '\u201C' + a.text + '\u201D';
+    flow.querySelector('.cs-youw b').textContent = a.words;
+    var zs = flow.querySelectorAll('.cs-zone');
+    zs.forEach(function(z, i){
+      var t = a.zones[z.getAttribute('data-zone')];
+      z.classList.add('cs-swap');
+      setTimeout(function(){
+        z.classList.toggle('cs-off', !t);
+        z.querySelector('.cs-zt').textContent = t || 'Not needed for this one.';
+        z.classList.remove('cs-swap');
+      }, 90 + i*70);
+    });
+    flow.querySelector('.cs-lt').textContent = a.landed;
+    var st = flow.querySelector('.cs-levstats'); st.setAttribute('data-n', a.stats.length); st.innerHTML = a.stats.map(function(s){return '<div><b class="num">'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('');
+    flow.querySelector('.cs-ratio').textContent = a.ratio;
+  }
+  document.querySelectorAll('#leverage .cs-ask').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-ask');
+      document.querySelectorAll('#leverage .cs-ask').forEach(function(x){x.setAttribute('aria-pressed', x===b ? 'true':'false');});
+      for (var i=0;i<ASKS.length;i++) if (ASKS[i].id===id) render(ASKS[i]);
+      if (window.innerWidth <= 900) { var y = flow.getBoundingClientRect().top + window.scrollY - 16; var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({top: y, behavior: rm ? 'auto' : 'smooth'}); }
+    });
+  });
 })();
 </script>
 </body>
