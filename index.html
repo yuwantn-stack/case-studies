@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude × Mumbai Real Estate</title>
+<title>Your Own Agentic Workforce</title>
 <meta name="description" content="Case study: how Claude Code ran a 30-year Mumbai brokerage's WhatsApp in one day. It read 42,385 messages, mapped the market, briefed the owner in Gujarati audio and made a property ad in three languages, for US$11.91.">
-<meta property="og:title" content="My mother's brokerage runs on WhatsApp. So Claude moved in.">
+<meta property="og:title" content="A private agentic workforce for one family. Live case study.">
 <meta property="og:description" content="42,385 messages read, the market mapped, Gujarati voice briefs, a property ad in 3 languages. Model bill for the day: US$11.91.">
 <meta property="og:image" content="assets/ad-english-poster.jpg">
 <meta property="og:type" content="article">
@@ -455,20 +455,45 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
   .msg:nth-child(2){margin-left:14px}.msg:nth-child(3){margin-left:28px}
   .mc .core{padding:24px}
 }
+
+/* v3: offer + live log */
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.offer .core{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;height:100%}
+.offer h3{font-size:23px}
+.offer p{font-size:16.5px;color:var(--ink2);line-height:1.5}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.fit .core{padding:24px 26px}
+.fit ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.fit li{font-size:16.5px;color:var(--ink2);padding-left:18px;position:relative;line-height:1.45}
+.fit li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.fit .no li::before{background:var(--clay)}
+.live{margin-top:40px;display:flex;flex-direction:column;gap:14px}
+.live .core{display:grid;grid-template-columns:118px 1fr auto;gap:22px;align-items:start;padding:22px 26px}
+.live .t{font-family:var(--mono);font-size:15px;color:var(--navy);font-weight:500;padding-top:3px}
+.live h3{font-size:21px;margin-bottom:6px}
+.live p{font-size:16px;color:var(--ink2);line-height:1.5}
+.live .tag{font-size:15px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;background:var(--sagesoft);color:var(--sage)}
+.live .tag.w{background:var(--claysoft);color:var(--clay)}
+.livestats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.livestats .core{padding:20px 22px}
+.livestats b{display:block;font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em;line-height:1.05}
+.livestats span{display:block;font-size:15.5px;color:var(--ink2);margin-top:6px;line-height:1.4}
+@media (max-width:900px){
+  .offer,.fit,.livestats{grid-template-columns:1fr}
+  .live .core{grid-template-columns:1fr;gap:8px}
+}
 </style>
 </head>
 <body>
 
 <nav class="nav" aria-label="Sections">
-  <a class="mark" href="#top">Brokerage × Claude</a>
+  <a class="mark" href="#top">Agentic Workforce</a>
   <span class="links">
+    <a class="l" href="#offer">Offer</a>
+    <a class="l" href="#live">Live 8 Dec</a>
     <a class="l" href="#effort">Effort</a>
     <a class="l" href="#decisions">Decisions</a>
-    <a class="l" href="#market">Market</a>
-    <a class="l" href="#voice">Voice</a>
-    <a class="l" href="#ad">Ad</a>
-    <a class="l" href="#since">Days 2–3</a>
-    <a class="l" href="#cost">Cost</a>
+            <a class="l" href="#cost">Cost</a>
     <a class="l" href="#next">Next</a>
   </span>
 </nav>
@@ -476,13 +501,13 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow reveal"><i></i>Case study 01 · Updated 6 Dec 2026</span>
-      <h1 class="reveal d1">My mother's brokerage runs on WhatsApp. So <em>Claude</em> moved in.</h1>
-      <p class="lede reveal d2">A family-run brokerage has sold and leased flats and shops in Malad, Kandivali and Borivali for over 30 years, all of it through WhatsApp. On 4 December 2026 I linked her WhatsApp to Claude Code. In three days: 70 decisions (48 mine, 13 from her and her partner, 9 defaults Claude took and flagged), 41 messages and files delivered, five live deals handed to the team, and US$15.96 in model spend. My part: 2,151 typed words, about an hour.</p>
+      <span class="eyebrow reveal"><i></i>Live case study · 08.12.26 10:30 PM · v3</span>
+      <h1 class="reveal d1">A private <em>agentic workforce</em> for one family. Run from one laptop.</h1>
+      <p class="lede reveal d2">One pitch, for HNI families only: a team of AI agents that works for your household and your business, in your languages, on your own machine. This page is the live proof. Since 4 December it has run my mother's 30-year Mumbai brokerage, our family group and my own move out of a rented flat. Every number below comes from the logs. The latest entry is from tonight.</p>
       <div class="meta reveal d3">
-        <div><span class="label">Time</span><b>04–06 Dec 2026, 3 days</b></div>
-        <div><span class="label">My input</span><b class="num">2,151 words · ≈ 56 min</b></div>
-        <div><span class="label">Model bill</span><b class="num">US$15.96 (≈ ₹1,484)</b></div>
+        <div><span class="label">Live since</span><b>4 Dec 2026</b></div>
+        <div><span class="label">My input, days 1–3</span><b class="num">2,151 words · ≈ 56 min</b></div>
+        <div><span class="label">Model bill, days 1–3</span><b class="num">US$15.96 (≈ ₹1,484)</b></div>
       </div>
       <div class="btns reveal d3">
         <a class="btn" href="#effort">How little I did <span class="ic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></a>
@@ -503,9 +528,66 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
   </div>
 </header>
 
-<section id="effort" style="padding-top:40px">
+
+<section id="offer" style="padding-top:40px">
   <div class="wrap">
-    <span class="eyebrow reveal"><i></i>00 · My effort</span>
+    <span class="eyebrow reveal"><i></i>The offer · one pitch</span>
+    <h2 class="reveal d1" style="max-width:22ch">A chief of staff that never sleeps, with a <em>team</em> behind it.</h2>
+    <div class="prose reveal d2"><p>Most families with real money run it on WhatsApp, a CA, a few brokers and one tired relative. The workforce sits in the middle: it reads everything, does the maths in code, drafts in each person's language and asks before anything leaves the house.</p></div>
+    <div class="offer">
+      <div class="shell reveal"><div class="core"><span class="label">Reads</span><h3>Every group, every morning</h3><p>Broker groups, family chats, statements, leases. 984 posts read and matched before breakfast on 8 Dec, in 16.8 minutes.</p></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="label">Decides with you</span><h3>Options, not opinions</h3><p>Three or more options, each with the money computed in code and a practicality score. You pick. Nothing is sent to an outsider without a yes.</p></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="label">Speaks for you</span><h3>In each person's language</h3><p>A Gujarati voice brief for a parent, English options for another, a short Hinglish note to friends. Same facts, three registers.</p></div></div>
+    </div>
+    <div class="fit">
+      <div class="shell reveal"><div class="core"><span class="label">Built for</span><ul>
+        <li>Families with property, a running business and too many WhatsApp groups.</li>
+        <li>Owners who want their data on their own laptop, not a vendor's cloud.</li>
+        <li>People who decide fast but hate typing: the median ask here is a few words.</li>
+      </ul></div></div>
+      <div class="shell no reveal d1"><div class="core"><span class="label">Not for</span><ul>
+        <li>Anyone who wants an app to tap. This is a team you talk to.</li>
+        <li>Fully hands-off money moves. Payments, cards and passwords stay human, by design.</li>
+        <li>Mass outreach. Every message to a person passes a pace, burst and night check.</li>
+      </ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="live">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>Live log · Tuesday 8 Dec 2026</span>
+    <h2 class="reveal d1" style="max-width:24ch">One day, logged. Including what <em>broke</em>.</h2>
+    <div class="prose reveal d2"><p>Names of family, friends, brokers and the landlord are left out. Times and amounts are from the send log and the code that did the maths.</p></div>
+    <div class="livestats">
+      <div class="shell reveal"><div class="core"><b class="num">51</b><span>messages and files sent by agents across the day, each one logged with who approved it.</span></div></div>
+      <div class="shell reveal d1"><div class="core"><b class="num">2</b><span>Gujarati audio briefs to my mother: morning and evening.</span></div></div>
+      <div class="shell reveal d2"><div class="core"><b class="num">₹12,350</b><span>the most one option saves on a ₹150,000 deposit, against the landlord's ask.</span></div></div>
+      <div class="shell reveal d3"><div class="core"><b class="num">≈ US$0.6</b><span>model spend for both briefs together.</span></div></div>
+    </div>
+    <div class="live">
+      <div class="shell reveal"><div class="core"><span class="t">7:31 AM</span><div><h3>The scheduled brief stalled</h3><p>The 7:30 run asked for a browser approval nobody was awake to give, so it read nothing and sent nothing. That is the safe failure. Root cause found by noon: every run starts fresh, and this task ran in a mode that asks. The fix is one setting, and it is the owner's to click.</p></div><span class="tag w">failed safe</span></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="t">9:52 AM</span><div><h3>Brief rebuilt and sent anyway</h3><p>On a five-word ask from me: 239 chats read, 984 broker posts matched against her open requirements, a 1 minute 28 second Gujarati audio, checked by speech-to-text against the script, then sent.</p></div><span class="tag">done</span></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="t">6:48 PM</span><div><h3>An evening edition</h3><p>Two words from me: "Gujju audio". 955 new posts since the morning, two shops that fit a buyer's budget, two people waiting on her reply. Morning files untouched; the evening ones are new versions.</p></div><span class="tag">done</span></div></div>
+      <div class="shell reveal"><div class="core"><span class="t">7:20 PM</span><div><h3>A budget number, corrected in the open</h3><p>The agent had reported the model balance as nearly empty. A live check showed it wrong. It said so, showed the real figure, and raised a spending cap only after a one-tap yes.</p></div><span class="tag">done</span></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="t">8:27 PM</span><div><h3>A landlord wanted ₹50,000 first</h3><p>The agent read the lease photos (rent, deposit, the clause that says dues come out of the deposit) and the chat history, then sent my father three options: ₹100,000, ₹105,000, ₹110,000 or ₹112,350 back, each with the exact message to the landlord. English for him, Gujarati for my mother, a chart for both.</p></div><span class="tag">done</span></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="t">8:56 PM</span><div><h3>Friends asked, in their register</h3><p>A short Hinglish note to two friends. One answered in 6 minutes: actual bills, cut from the deposit. A former flatmate added a point the agent had missed. Both inputs went back to the family group within the hour.</p></div><span class="tag">done</span></div></div>
+      <div class="shell reveal"><div class="core"><span class="t">9:58 PM</span><div><h3>Night rule: the agent stopped reading</h3><p>No pick from my father yet, and no lease PDF. Nothing went to the landlord. Chats are not read from 10 PM to 4 AM unless I ask in the last 30 minutes.</p></div><span class="tag w">waiting on a human</span></div></div>
+    </div>
+    <div class="shell notzero reveal" style="margin-top:22px"><div class="core">
+      <span class="label">What the guards did today</span>
+      <ul>
+        <li>Held a message for about three minutes so a group did not get pinged in a burst.</li>
+        <li>Refused a fourth message to the same group in 30 minutes until I typed the words myself.</li>
+        <li>Failed a chart for low contrast and text overlap before anyone saw it. The second version shipped.</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<section id="effort">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>00 · My effort · first 3 days</span>
     <h2 class="reveal d1" style="max-width:22ch">2,151 words from me. 3,844 actions from <em>Claude</em>.</h2>
     <div class="prose reveal d2"><p>Over three days I typed about as much as two long emails. 44% of my messages were five words or fewer, and 14 were just "go". The reading, writing, voicing, filming, checking and sending ran without me. My part shrank every day.</p></div>
     <div class="effort">
