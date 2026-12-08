@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Own Agentic Workforce</title>
+<meta name="description" content="Case study: how Claude Code ran a 30-year Mumbai brokerage's WhatsApp in one day. It read 42,385 messages, mapped the market, briefed the owner in Gujarati audio and made a property ad in three languages, for US$11.91.">
+<meta property="og:title" content="A private agentic workforce for one family. Live case study.">
+<meta property="og:description" content="42,385 messages read, the market mapped, Gujarati voice briefs, a property ad in 3 languages. Model bill for the day: US$11.91.">
+<meta property="og:image" content="../assets/ad-english-poster.jpg">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F1E7; --paper:#FFFDF8; --ink:#17140F; --ink2:#38322A; --muted:#4A4238;
+  --hair:rgba(23,20,15,.09); --hair2:rgba(23,20,15,.14);
+  --navy:#1B3687; --navy2:#2A4AA8; --navysoft:#E7ECF8;
+  --clay:#7A3819; --claysoft:#F4E6DC; --sage:#3F5236; --sagesoft:#E5EBDF;
+  --ease:cubic-bezier(.32,.72,0,1);
+  --serif:"Fraunces",Georgia,serif; --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace; --gu:"Noto Sans Gujarati","Geist",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17.5px;line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,video,svg{display:block;max-width:100%}
+a{color:var(--navy);text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.gu{font-family:var(--gu)}
+.num{font-family:var(--mono);font-feature-settings:"tnum"}
+
+/* nav island */
+.nav{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;
+  background:rgba(255,253,248,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 0 0 1px var(--hair),0 12px 40px -18px rgba(60,40,10,.35)}
+.nav .mark{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:-.01em;margin-right:8px;white-space:nowrap;color:var(--ink);text-decoration:none}
+.nav a.l{font-size:15px;color:var(--ink2);text-decoration:none;padding:7px 12px;border-radius:999px}
+.nav a.l:hover{background:var(--navysoft);color:var(--navy)}
+.nav a.l.on{background:var(--ink);color:var(--paper)}
+
+/* shared */
+section{padding:128px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--navy);background:var(--navysoft);box-shadow:inset 0 0 0 1px rgba(27,54,135,.12)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--navy);display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.022em;line-height:1.16;color:var(--ink)}
+h1{line-height:1.22;font-size:clamp(38px,5.1vw,76px);font-variation-settings:"opsz" 144}
+h2{font-size:clamp(34px,4.4vw,60px);font-variation-settings:"opsz" 120;margin:20px 0 26px;max-width:16ch}
+h3{font-size:24px;line-height:1.18;letter-spacing:-.012em}
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--navy)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--ink2);max-width:58ch}
+p+p{margin-top:16px}
+.prose{max-width:62ch;color:var(--ink2)}
+.small{font-size:15px;color:var(--muted)}
+.label{font-size:15px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+
+/* double bezel */
+.shell{background:rgba(23,20,15,.035);border-radius:30px;padding:7px;box-shadow:0 0 0 1px var(--hair)}
+.core{background:var(--paper);border-radius:23px;box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 30px 60px -36px rgba(70,45,10,.28);padding:30px;height:100%}
+.core.ink{background:var(--ink);color:var(--paper);box-shadow:inset 0 1px 1px rgba(255,255,255,.12),0 30px 60px -30px rgba(23,20,15,.5)}
+.core.ink .label{color:#CFC6B8}
+.core.navy{background:var(--navy);color:#fff}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:9px 9px 9px 22px;border-radius:999px;font-size:15.5px;font-weight:500;text-decoration:none;color:var(--paper);background:var(--ink);transition:transform .6s var(--ease),background .6s var(--ease)}
+.btn .ic{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;transition:transform .6s var(--ease)}
+.btn:hover .ic{transform:translate(3px,-1px) scale(1.06)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2)}
+.btn.ghost .ic{background:rgba(23,20,15,.07)}
+
+/* hero */
+.hero{padding:120px 0 80px;min-height:100dvh;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);gap:64px;align-items:center}
+.hero h1{margin:22px 0 28px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px;padding-top:24px;border-top:1px solid var(--hair2);max-width:640px}
+.meta b{display:block;font-weight:600;font-size:15.5px;color:var(--ink);margin-top:4px;line-height:1.35}
+.phone{width:min(320px,78vw);margin:0 auto;border-radius:48px;padding:8px}
+.phone .core{padding:0;border-radius:41px;overflow:hidden;background:#000;position:relative;aspect-ratio:9/16}
+.phone video{width:100%;height:100%;object-fit:cover}
+.vctl{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chip{font:inherit;font-size:15px;border:0;cursor:pointer;padding:8px 15px;border-radius:999px;background:var(--paper);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--hair2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:none}
+.cap{text-align:center;margin-top:12px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.b1{grid-column:span 6;grid-row:span 2}.b2{grid-column:span 3}.b3{grid-column:span 3}.b4{grid-column:span 3}.b5{grid-column:span 3}.b6{grid-column:span 12}
+.stat{font-family:var(--serif);font-weight:500;font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+.b1 .stat{font-size:clamp(64px,8vw,120px)}
+.stat small{font-size:.42em;letter-spacing:0}
+.b1 .core{display:flex;flex-direction:column;justify-content:space-between;min-height:340px}
+.b1 .core>div{margin-top:22px}
+.statp{margin-top:14px;font-size:16px;color:var(--ink2)}
+.core.ink .statp{color:#E9E2D6}
+.b6 .core{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.langs{display:flex;gap:10px;flex-wrap:wrap}
+.lang{padding:8px 16px;border-radius:999px;background:var(--navysoft);color:var(--navy);font-weight:600;font-size:15px}
+
+/* split layout */
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}
+.sticky{position:sticky;top:110px}
+.goal{margin-top:30px}
+.goal .core{padding:24px 26px}
+.goal p{font-family:var(--serif);font-size:23px;line-height:1.3;color:var(--ink);letter-spacing:-.01em}
+.users{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.users span{font-size:15px;padding:7px 13px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair2);color:var(--ink2)}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:8px 0 18px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#D9D1C3;display:block}
+.dots i.u{background:var(--navy)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+
+/* architecture */
+.arch{display:grid;gap:0;justify-items:center;margin-top:54px}
+.tier{width:100%;display:flex;justify-content:center}
+.link{width:2px;height:38px;background:linear-gradient(var(--navy),rgba(27,54,135,.15));margin:0 auto}
+.node{border-radius:22px;padding:18px 22px;background:var(--paper);box-shadow:0 0 0 1px var(--hair2),0 20px 40px -30px rgba(70,45,10,.35);text-align:center;max-width:560px}
+.node .label{display:block;margin-bottom:6px}
+.node b{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.01em;display:block;line-height:1.2}
+.node p{font-size:15.5px;color:var(--ink2);margin-top:6px}
+.node.queen{background:var(--ink);color:var(--paper);box-shadow:0 30px 60px -30px rgba(23,20,15,.6)}
+.node.queen .label{color:#CFC6B8}.node.queen p{color:#E9E2D6}
+.node.guard{background:var(--claysoft);box-shadow:0 0 0 1px rgba(140,67,33,.25)}
+.node.guard .label{color:var(--clay)}
+.node.her{background:var(--sagesoft);box-shadow:0 0 0 1px rgba(63,82,54,.25)}
+.node.her .label{color:#2F3F27}
+.bees{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;width:100%}
+.bee{border-radius:20px;padding:18px 14px;background:var(--paper);box-shadow:0 0 0 1px var(--hair2);text-align:center}
+.hex{width:34px;height:38px;margin:0 auto 10px;background:var(--navy);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.9}
+.bee b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.bee span{display:block;font-size:15px;color:var(--ink2);margin-top:4px;line-height:1.35}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
+.principles .core{padding:26px}
+.principles h3{font-size:21px;margin-bottom:10px}
+.principles p{font-size:16px;color:var(--ink2)}
+
+/* jev demo */
+.jev{margin-top:34px}
+.jev .core{padding:26px 28px}
+.post{font-family:var(--mono);font-size:15px;line-height:1.5;background:#F3EEE4;border-radius:14px;padding:14px 16px;color:var(--ink2);margin:12px 0 18px}
+.q{margin-top:14px}
+.q .qt{font-size:15px;font-weight:600;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:15px;color:var(--ink2);margin-top:5px}
+.bar .tr{height:10px;border-radius:99px;background:#ECE6DA;overflow:hidden}
+.bar .fi{height:100%;border-radius:99px;background:var(--navy);transform-origin:left;transform:scaleX(var(--v));transition:transform 1.4s var(--ease)}
+.js .reveal:not(.in) .bar .fi{transform:scaleX(0)}
+.bar .pc{font-family:var(--mono);text-align:right;font-size:15px}
+
+/* funnel */
+.funnel{margin-top:30px;display:grid;gap:10px}
+.fstep{border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;background:var(--navy);color:#fff;transform-origin:left;transition:transform 1.2s var(--ease),opacity 1.2s var(--ease)}
+.fstep b{font-family:var(--serif);font-size:28px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.fstep span{font-size:15.5px;text-align:right}
+.f1{width:100%}.f2{width:86%;background:var(--navy2)}.f3{width:74%;background:#46408A}.f4{width:64%;background:var(--ink)}
+.insights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:48px}
+.insights .core{padding:26px}
+.insights .stat{font-size:clamp(40px,4vw,56px);color:var(--navy)}
+.insights p{margin-top:12px;font-size:16px;color:var(--ink2)}
+.feeds{margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.feed{border-top:2px solid var(--ink);padding-top:14px}
+.feed b{display:block;font-size:16px;font-weight:600}
+.feed span{display:block;font-size:15px;color:var(--ink2);margin-top:4px}
+
+/* voice */
+.voice{background:var(--ink);color:var(--paper)}
+.voice h2,.voice h3{color:var(--paper)}
+.voice h2 em{color:#AFC1F2}
+.voice .eyebrow{background:rgba(255,255,255,.08);color:#DCE4FA;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.voice .eyebrow i{background:#AFC1F2}
+.voice .prose{color:#E4DDD0}
+.voice .shell{background:rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.voice .core{background:#221E18;box-shadow:inset 0 1px 1px rgba(255,255,255,.07)}
+.voice .label{color:#CFC6B8}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:54px 0 18px;counter-reset:s}
+.pstep{position:relative;padding:18px 14px 16px;border-radius:18px;background:#221E18;box-shadow:0 0 0 1px rgba(255,255,255,.09)}
+.pstep::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:15px;color:#AFC1F2;display:block;margin-bottom:8px}
+.pstep b{display:block;font-size:16px;line-height:1.3;color:#fff}
+.pstep span{display:block;font-size:15px;line-height:1.4;color:#D6CEC0;margin-top:6px}
+.wave{display:flex;align-items:center;gap:3px;height:26px;margin-top:10px}
+.wave i{width:3px;border-radius:2px;background:#AFC1F2;display:block;height:30%;animation:w 1.6s var(--ease) infinite alternate}
+@keyframes w{to{height:100%}}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;margin-top:18px}
+.script{font-family:var(--gu);font-size:21px;line-height:1.75;color:#fff}
+.script .t{font-family:var(--mono);font-size:15px;color:#1B1712;background:#AFC1F2;border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px}
+.script .t.x{background:#F2C3A6}
+.script .t.s{background:#C7D8BC}
+.trans{font-size:15px;color:#D6CEC0;margin-top:14px;font-style:italic}
+.reply{font-family:var(--mono);font-size:clamp(20px,2.2vw,26px);line-height:1.5;color:#fff;margin:14px 0 6px}
+.reply .ha{color:#B9E0A5}.reply .na{color:#F2C3A6}
+.clock{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:16px}
+.clock b{font-family:var(--serif);font-size:52px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.vfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+.vfacts .core{padding:22px}
+.vfacts b{font-family:var(--serif);font-size:34px;font-weight:500;display:block;line-height:1.05;letter-spacing:-.02em}
+.vfacts span{display:block;font-size:15px;color:#D6CEC0;margin-top:8px}
+.bug{margin-top:18px}
+.bug .core{padding:22px 26px;background:#2A2118;box-shadow:0 0 0 1px rgba(242,195,166,.22)}
+.bug .label{color:#F2C3A6}
+.bug p{color:#EDE5D8;font-size:16px;margin-top:8px}
+
+/* ad */
+.tl{margin-top:44px;position:relative;display:grid;gap:0}
+.tl::before{content:"";position:absolute;left:97px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--navy),rgba(27,54,135,.12))}
+.tli{display:grid;grid-template-columns:72px 24px minmax(0,1fr);gap:0 14px;padding:14px 0}
+.tli time{font-family:var(--mono);font-size:15px;color:var(--navy);font-weight:500;padding-top:2px;text-align:right}
+.tli .pt{width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 3px var(--navy);margin:5px auto 0;position:relative;z-index:1}
+.tli.hot .pt{background:var(--clay);box-shadow:0 0 0 3px var(--clay)}
+.tli b{display:block;font-size:17px;font-weight:600}
+.tli span{display:block;font-size:16px;color:var(--ink2);margin-top:2px}
+.tli .quote{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--clay)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.vs .core{padding:10px 10px 16px}
+.vs img{border-radius:16px;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.vs .label{margin:12px 6px 0}
+.vs p{font-size:15px;color:var(--ink2);margin:4px 6px 0}
+.adlesson{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);line-height:1.22;letter-spacing:-.015em;margin-top:40px;max-width:28ch}
+.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:8px}
+.players .phone{width:min(270px,100%)}
+.mc{margin-top:64px}
+.mc .core{padding:34px}
+.mcgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.fan{display:grid;gap:10px;margin-top:6px}
+.msg{border-radius:16px 16px 16px 4px;padding:12px 15px;background:#E4F2DA;box-shadow:0 0 0 1px rgba(63,82,54,.16);font-size:15.5px;color:#1E2A18;max-width:420px}
+.msg:nth-child(2){margin-left:26px;background:#E9EEF9;box-shadow:0 0 0 1px rgba(27,54,135,.16);color:#14244F}
+.msg:nth-child(3){margin-left:52px;background:#F7EADF;box-shadow:0 0 0 1px rgba(140,67,33,.18);color:#4A2310}
+.msg b{font-weight:600}
+.msg .tag{display:inline-block;font-size:15px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-left:6px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--clay);background:var(--claysoft);padding:7px 13px;border-radius:999px;margin-top:20px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--clay);display:block}
+.mcl{list-style:none;display:grid;gap:12px;margin-top:16px}
+.mcl li{padding-left:22px;position:relative;color:var(--ink2);font-size:16.5px}
+.mcl li::before{content:"";position:absolute;left:0;top:10px;width:9px;height:9px;border-radius:2px;background:var(--navy);transform:rotate(45deg)}
+.costline{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.costline span{font-family:var(--mono);font-size:15px;padding:7px 12px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair2)}
+
+/* models */
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.models .core{padding:26px;display:flex;flex-direction:column;gap:10px}
+.models h3{font-size:22px}
+.models p{font-size:16px;color:var(--ink2)}
+.mstats{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.mstats span{font-family:var(--mono);font-size:15px;padding:5px 10px;border-radius:999px;background:var(--navysoft);color:var(--navy)}
+.rej{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.rej .core{padding:24px 26px}
+.rej p{font-size:16px;color:var(--ink2);margin-top:8px}
+.strike{text-decoration:line-through;text-decoration-color:var(--clay);text-decoration-thickness:2px}
+
+/* cost */
+.cost{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;margin-top:48px;align-items:start}
+.cbar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 64px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--hair)}
+.cbar .n{font-size:15.5px;font-weight:600;line-height:1.25}
+.cbar .n span{display:block;font-weight:400;font-size:15px;color:var(--muted)}
+.cbar .tr{height:16px;border-radius:99px;background:#ECE6DA;overflow:hidden}
+.cbar .fi{height:100%;border-radius:99px;transform-origin:left;transform:scaleX(var(--v));transition:transform 1.4s var(--ease)}
+.js .reveal:not(.in) .cbar .fi{transform:scaleX(0)}
+.fi.read{background:var(--navy)}.fi.make{background:var(--clay)}
+.cbar .v{font-family:var(--mono);text-align:right;font-size:15px}
+.split2{display:flex;height:22px;border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.split2 i{display:block;height:100%}
+.ctot{margin-top:18px;display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.ctot b{font-family:var(--serif);font-size:36px;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th{font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:600;padding:8px 6px;border-bottom:1px solid var(--hair2)}
+td{padding:10px 6px;border-bottom:1px solid var(--hair);color:var(--ink2);vertical-align:top}
+td.r,th.r{text-align:right;font-family:var(--mono)}
+
+/* guardrails */
+.guards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.guards .core{padding:26px}
+.no{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--claysoft);margin-bottom:16px}
+.guards h3{font-size:21px;margin-bottom:8px}
+.guards p{font-size:16px;color:var(--ink2)}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.tools .core{padding:26px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font-size:15px;padding:7px 12px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--hair2);color:var(--ink)}
+
+/* next */
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:44px}
+.nl{list-style:none;display:grid;gap:0}
+.nl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--hair2)}
+.nl .when{font-size:15px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;color:var(--navy);padding-top:4px}
+.nl .live{color:var(--sage)}
+.nl b{display:block;font-size:17px;font-weight:600}
+.nl span{display:block;font-size:16px;color:var(--ink2);margin-top:2px}
+.lessons{display:grid;gap:14px}
+.lessons .core{padding:22px 24px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.lessons .k{font-family:var(--serif);font-size:30px;color:var(--navy);line-height:1}
+.lessons b{display:block;font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.lessons p{font-size:16px;color:var(--ink2);margin-top:6px}
+
+footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
+.fgrid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end}
+.fgrid .big{font-family:var(--serif);font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;line-height:1.1;max-width:20ch}
+.stamp{font-family:var(--mono);font-size:15px;color:var(--muted);margin-top:18px}
+
+/* v2: effort */
+.effort{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start;margin-top:44px}
+.lever .core{padding:28px 28px 22px}
+.lever svg{width:100%;height:auto;overflow:visible}
+.lever .beam{transform-origin:466px 236px;transform:rotate(0deg);transition:transform 1.8s var(--ease) .2s}
+.js .lever.in .beam,.lever:not(.reveal) .beam{transform:rotate(-13deg)}
+.js .lever:not(.in) .beam{transform:rotate(0deg)}
+.lcap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:14px}
+.lcap b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.6vw,38px);letter-spacing:-.02em;line-height:1.05}
+.lcap span{display:block;font-size:15.5px;color:var(--ink2);margin-top:6px;line-height:1.4}
+.lcap .r{text-align:right}
+.ratio{font-family:var(--serif);font-weight:500;font-size:clamp(56px,6.4vw,96px);line-height:1;letter-spacing:-.035em;color:var(--navy);font-variation-settings:"opsz" 144}
+.ratio small{font-size:.36em;letter-spacing:0;color:var(--ink2)}
+.days .core{padding:22px 24px}
+.dleg{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--ink2);margin:10px 0 6px}
+.dleg span{display:inline-flex;align-items:center;gap:7px}
+.dleg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.dbar{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}
+.dbar:last-child{border-bottom:0}
+.dbar .dd{grid-row:span 2;font-weight:600;font-size:15.5px}
+.dbar .tk{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center}
+.dbar .tr{height:12px;border-radius:99px;background:#ECE6DA;overflow:hidden}
+.dbar .fi{height:100%;border-radius:99px;transform-origin:left;transform:scaleX(var(--v));transition:transform 1.4s var(--ease)}
+.js .reveal:not(.in) .dbar .fi{transform:scaleX(0)}
+.dbar .fi.m{background:var(--navy)}.dbar .fi.a{background:var(--clay)}
+.dbar .v{font-family:var(--mono);font-size:15px;text-align:right;color:var(--ink)}
+.estats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.estats .core{padding:20px 22px}
+.estats b{display:block;font-family:var(--serif);font-weight:500;font-size:34px;letter-spacing:-.02em;line-height:1.05}
+.estats span{display:block;font-size:15.5px;color:var(--ink2);margin-top:6px;line-height:1.4}
+.myasks{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.myasks .core{padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+.myasks q{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:var(--ink);quotes:"\201C" "\201D"}
+.myasks p{font-size:16px;color:var(--ink2)}
+.myasks .label{color:var(--navy)}
+.notzero{margin-top:18px}
+.notzero .core{padding:22px 26px;background:var(--claysoft);box-shadow:0 0 0 1px rgba(140,67,33,.2)}
+.notzero .label{color:var(--clay)}
+.notzero ul{list-style:none;margin-top:8px;display:grid;gap:6px}
+.notzero li{font-size:16px;color:#3B2416;padding-left:18px;position:relative}
+.notzero li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--clay)}
+
+/* v2: decisions */
+.dsum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:40px}
+.dsum .core{padding:24px 26px}
+.sbar{display:flex;height:26px;border-radius:99px;overflow:hidden;margin:12px 0 12px;box-shadow:inset 0 0 0 1px var(--hair)}
+.sbar i{display:block;height:100%;transform-origin:left;transition:transform 1.3s var(--ease)}
+.js .reveal:not(.in) .sbar i{transform:scaleX(0)}
+.slegend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;color:var(--ink2)}
+.slegend span{display:inline-flex;align-items:center;gap:7px}
+.slegend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.c-me{background:var(--navy)}.c-her{background:var(--sage)}.c-partner{background:#8A6A1E}.c-team{background:#5B4C8A}.c-claude{background:#6B6358}
+.c-done{background:var(--sage)}.c-pending{background:#B9862A}.c-declined{background:var(--clay)}.c-failed{background:#A23B2A}
+.dfil{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;align-items:center}
+.dfil .label{margin-right:6px}
+.dlist{margin-top:22px;display:grid;gap:44px}
+.dday h3{font-size:clamp(26px,2.4vw,34px);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.dday h3 span{font-family:var(--sans);font-size:15px;letter-spacing:0;color:var(--muted);font-weight:500}
+.dday ol{list-style:none;margin-top:14px;border-top:1px solid var(--hair2)}
+.drow{display:grid;grid-template-columns:62px 118px minmax(0,1fr) 104px;gap:16px;padding:16px 0;border-bottom:1px solid var(--hair2);align-items:start}
+.drow[hidden]{display:none}
+.drow time{font-family:var(--mono);font-size:15px;color:var(--navy);padding-top:3px}
+.who{font-size:15px;font-weight:600;letter-spacing:0;padding:4px 11px;border-radius:999px;justify-self:start;line-height:1.25}
+.who.me{background:var(--navysoft);color:#14286A}.who.her{background:var(--sagesoft);color:#2C3B25}.who.partner{background:#F3EAD3;color:#5A430F}.who.team{background:#ECE8F6;color:#3A2F66}.who.claude{background:#ECE7DE;color:#3E3830}
+.drow q{display:block;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.35;color:var(--ink);quotes:"\201C" "\201D"}
+.drow .act{display:block;font-size:16px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.drow .act::before{content:"→ ";color:var(--navy);font-weight:600}
+.st{font-size:15px;font-weight:600;letter-spacing:0;padding:4px 11px;border-radius:999px;justify-self:end;line-height:1.25;text-align:center}
+.st.done{background:var(--sagesoft);color:#2C3B25}.st.pending{background:#F6ECD6;color:#5E420C}.st.declined{background:var(--claysoft);color:#5E2A12}.st.failed{background:#F6DCD6;color:#6E2317}
+.dnone{font-size:16px;color:var(--muted);padding:16px 0}
+.whocol{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.how{font-size:15px;color:var(--muted)}
+.drow .what{display:block;font-size:17.5px;color:var(--ink);font-weight:500;line-height:1.4}
+@media (max-width:900px){
+  .effort,.dsum,.after,.myasks{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .drow{grid-template-columns:54px minmax(0,1fr);gap:8px 12px}
+  .drow time{grid-row:span 3}
+  .drow .whocol{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+  .drow>div{grid-column:2}
+  .drow .st{grid-column:2;justify-self:start}
+  .estats,.lcap{grid-template-columns:minmax(0,1fr)}
+  .lcap .r{text-align:left}
+  .dfun div{width:100% !important;flex-direction:column;gap:2px}
+  .dfun span{text-align:left}
+  .dbar .tk{grid-template-columns:minmax(0,1fr) 76px}
+}
+
+/* v2: after day one */
+.after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:44px}
+.after .core{padding:28px 30px;display:flex;flex-direction:column;gap:14px}
+.after h3{font-size:clamp(24px,2.2vw,30px)}
+.after p{font-size:16px;color:var(--ink2)}
+.after ul{list-style:none;display:grid;gap:8px}
+.after li{font-size:16px;color:var(--ink2);padding-left:18px;position:relative;line-height:1.5}
+.after li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--navy)}
+.dfun{display:grid;gap:8px;margin-top:4px}
+.dfun div{border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:14px;color:#fff;background:var(--navy)}
+.dfun div:nth-child(2){width:88%;background:var(--navy2)}.dfun div:nth-child(3){width:74%;background:#46408A}.dfun div:nth-child(4){width:58%;background:var(--ink)}
+.dfun b{font-family:var(--serif);font-size:26px;font-weight:500;white-space:nowrap}
+.dfun span{font-size:15.5px;text-align:right}
+.zero{display:flex;gap:10px;flex-wrap:wrap}
+.zero span{font-family:var(--mono);font-size:15px;padding:7px 12px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--hair2);color:var(--ink)}
+
+/* reveal */
+/* v2: text never fades or slides in. The layout gate measures text at every scroll position, so only bars and the lever animate on entry. */
+.js .d1{transition-delay:.08s}.js .d2{transition-delay:.16s}.js .d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.js .reveal{transform:none;filter:none;transition:opacity .4s linear}.wave i{animation:none;height:60%}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:1080px){
+  .bees{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pipe{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feeds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1180px){.nav .links{display:none}.nav{padding:8px 16px}.nav .mark{margin:0}}
+@media (max-width:900px){
+  .nav .links{display:none}
+  .nav{padding:8px 16px}
+  .nav .mark{margin:0}
+  section{padding:84px 0}
+  .wrap{padding:0 20px}
+  .hero{padding:110px 0 64px;min-height:auto}
+  .hero-grid,.split,.cost,.next,.mcgrid,.vgrid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .sticky{position:static}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .b1,.b6{grid-column:span 2}.b2,.b3,.b4,.b5{grid-column:span 1}
+  .b1 .core{min-height:0}
+  .principles,.models,.guards,.tools,.insights{grid-template-columns:minmax(0,1fr)}
+  .rej{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  body{font-size:16.5px}
+  .wrap{padding:0 16px}
+  .meta{grid-template-columns:minmax(0,1fr);gap:12px}
+  .bento{grid-template-columns:minmax(0,1fr)}
+  .b1,.b2,.b3,.b4,.b5,.b6{grid-column:span 1}
+  .bees,.pipe,.feeds,.vfacts{grid-template-columns:minmax(0,1fr)}
+  .players{grid-template-columns:minmax(0,1fr)}
+  .vs{gap:10px}
+  .f2,.f3,.f4{width:100%}
+  .fstep{flex-direction:column;gap:2px}.fstep span{text-align:left}
+  .cbar{grid-template-columns:minmax(0,1fr) 64px}
+  .cbar .tr{grid-column:1 / -1;order:3}
+  .nl li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .tl::before{left:85px}
+  .tli{grid-template-columns:64px 24px minmax(0,1fr);gap:0 10px}
+  .core{padding:24px}
+  .msg:nth-child(2){margin-left:14px}.msg:nth-child(3){margin-left:28px}
+  .mc .core{padding:24px}
+}
+
+/* v3: offer + live log */
+.cs-offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.cs-offer .core{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;height:100%}
+.cs-offer h3{font-size:23px}
+.cs-offer p{font-size:16.5px;color:var(--ink2);line-height:1.5}
+.cs-fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.cs-fit .core{padding:24px 26px}
+.cs-fit ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.cs-fit li{font-size:16.5px;color:var(--ink2);padding-left:18px;position:relative;line-height:1.45}
+.cs-fit li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.cs-fit .cs-not li::before{background:var(--clay)}
+.cs-live{margin-top:40px;display:flex;flex-direction:column;gap:14px}
+.cs-live .core{display:grid;grid-template-columns:118px 1fr auto;gap:22px;align-items:start;padding:22px 26px}
+.cs-live .cs-t{font-family:var(--mono);font-size:15px;color:var(--navy);font-weight:500;padding-top:3px}
+.cs-live h3{font-size:21px;margin-bottom:6px}
+.cs-live p{font-size:16px;color:var(--ink2);line-height:1.5}
+.cs-live .cs-tag{font-size:15px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;background:var(--sagesoft);color:var(--sage)}
+.cs-live .cs-tag.cs-warn{background:var(--claysoft);color:var(--clay)}
+.cs-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.cs-stats .core{padding:20px 22px}
+.cs-stats b{display:block;font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em;line-height:1.05}
+.cs-stats span{display:block;font-size:15.5px;color:var(--ink2);margin-top:6px;line-height:1.4}
+@media (max-width:900px){
+  .cs-offer,.cs-fit{grid-template-columns:1fr}
+  .cs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cs-live .core{grid-template-columns:1fr;gap:8px}
+  .cs-live .cs-tag{justify-self:start}
+}
+@media (max-width:900px){
+  .effort,.dsum,.after,.myasks{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:901px){
+  section{padding:112px 0}
+}
+.cs-plus{-webkit-text-stroke:.05em currentColor}
+/* v4: Fable QC fixes */
+.fstep{flex-direction:column;align-items:flex-start;gap:2px}
+.fstep span{text-align:left}
+.vs .label{display:block}
+.after,.vgrid{align-items:start}
+.st{border-radius:14px}
+.who.run{background:#E9E4DA;color:#3E3830;white-space:nowrap}
+.stamp{white-space:nowrap}
+.meta{max-width:720px;grid-template-columns:auto auto auto;justify-content:start;column-gap:44px}
+.meta b{white-space:nowrap}
+@media (max-width:620px){.meta{grid-template-columns:minmax(0,1fr)}}
+/* v5: intellectual leverage */
+.cs-lev{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start;margin-top:8px}
+.cs-levl .prose p+p{margin-top:12px}
+.cs-asks{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.cs-ask{font:inherit;text-align:left;cursor:pointer;border:0;border-radius:18px;padding:14px 18px;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2);display:flex;flex-direction:column;gap:4px;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .5s var(--ease)}
+.cs-ask:hover{box-shadow:inset 0 0 0 1px var(--navy)}
+.cs-ask:active{transform:scale(.985)}
+.cs-ask:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.cs-ask .cs-q{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.3}
+.cs-ask .cs-w{font-size:15px;color:var(--ink2)}
+.cs-ask[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:none}
+.cs-ask[aria-pressed="true"] .cs-w{color:#DCE4FA}
+.cs-flow{position:relative;display:flex;flex-direction:column;gap:14px}
+.cs-flow::before{content:"";position:absolute;left:50%;top:24px;bottom:120px;width:2px;transform:translateX(-1px);background:linear-gradient(var(--navy),rgba(27,54,135,.12));z-index:0}
+.cs-flow>*{position:relative;z-index:1}
+.cs-you{align-self:center;text-align:center;background:var(--paper);border-radius:22px;padding:14px 22px;box-shadow:inset 0 0 0 1px var(--hair2);max-width:420px}
+.cs-youq{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.3;margin:4px 0 6px}
+.cs-youw{font-size:15px;color:var(--ink2)}
+.cs-youw b{color:var(--navy);font-size:18px;font-family:var(--serif)}
+.cs-zone{background:var(--paper);border-radius:20px;padding:16px 18px;box-shadow:inset 0 0 0 1px var(--navy),0 18px 40px -30px rgba(27,54,135,.5);transition:transform .6s var(--ease),opacity .6s var(--ease)}
+.cs-zone.cs-off{background:var(--bg);box-shadow:inset 0 0 0 1px var(--hair2);border:1px dashed rgba(23,20,15,.18)}
+.cs-zh{display:flex;align-items:center;gap:8px}
+.cs-zh b{font-size:15px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:var(--navy)}
+.cs-off .cs-zh b{color:var(--ink2)}
+.cs-dot{width:9px;height:9px;border-radius:50%;background:var(--navy);flex:none}
+.cs-off .cs-dot{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink2)}
+.cs-zd{font-size:15px;color:var(--ink2);margin-top:4px;line-height:1.4}
+.cs-zt{font-size:16px;color:var(--ink);margin-top:8px;line-height:1.45}
+.cs-off .cs-zt{color:var(--ink2);font-style:italic}
+.cs-zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cs-landed{background:var(--navy);color:#fff;border-radius:22px;padding:18px 22px}
+.cs-landed .label{color:#DCE4FA}
+.cs-lt{font-family:var(--serif);font-size:21px;line-height:1.3;margin-top:6px}
+.cs-levstats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px}
+.cs-levstats[data-n="2"]{--n:2}.cs-levstats[data-n="3"]{--n:3}.cs-levstats[data-n="4"]{--n:4}
+.cs-levstats div{background:var(--paper);border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--hair2)}
+.cs-levstats b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
+.cs-levstats span{display:block;font-size:15px;color:var(--ink2);margin-top:4px;line-height:1.35}
+.cs-ratio{font-size:16px;color:var(--navy);font-weight:600;text-wrap:balance}
+.cs-ratio:empty{display:none}
+.cs-nudge{margin-top:44px;max-width:60ch;font-family:var(--serif);font-size:22px;line-height:1.35;color:var(--ink);border-top:1px solid var(--hair2);padding-top:22px}
+.cs-swap{opacity:0;transform:translateY(8px)}
+@media (prefers-reduced-motion:reduce){.cs-zone,.cs-ask{transition:none}.cs-swap{transform:none}}
+@media (max-width:900px){
+  .cs-lev{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media (max-width:620px){
+  .cs-zones{grid-template-columns:minmax(0,1fr)}
+  .cs-flow::before{display:none}
+  .cs-levstats[data-n="4"]{--n:2}
+  .cs-levstats b{font-size:22px}
+  .cs-you{align-self:stretch;text-align:left}
+  .cs-nudge{font-size:19px}
+  .cs-ask .cs-q{font-size:17px}
+}
+
+.reply .rp{white-space:nowrap}
+.tli time{white-space:nowrap}
+.tli{grid-template-columns:80px 24px minmax(0,1fr)}
+.tl::before{left:105px}
+.status{border-radius:16px}
+.status i{flex:none}
+.rej{align-items:start}
+@media (max-width:620px){
+  .tli{grid-template-columns:72px 24px minmax(0,1fr)}
+  .tl::before{left:93px}
+}
+@media (max-width:600px){
+  .clock{flex-direction:column;align-items:flex-start;gap:2px}
+}
+@media (max-width:480px){.stamp{font-size:13px}}
+@media (max-width:620px){
+  section{padding:60px 0}
+  .shell{padding:5px}
+  .core{padding:20px}
+  h1,h2{letter-spacing:-.012em}
+  .hero-grid,.cost,.next,.mcgrid,.vgrid{gap:28px}
+  .split{gap:8px}
+}
+@media (max-width:480px){
+  .cs-stats{gap:10px}
+  .cs-stats .core{padding:16px}
+  .cs-stats b{font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <a class="mark" href="#top">Agentic Workforce</a>
+  <span class="links">
+    <a class="l" href="#offer">Offer</a>
+    <a class="l" href="#leverage">Leverage</a>
+    <a class="l" href="#live">Live 8 Dec</a>
+    <a class="l" href="#effort">Effort</a>
+    <a class="l" href="#decisions">Decisions</a>
+            <a class="l" href="#cost">Cost</a>
+    <a class="l" href="#next">Next</a>
+  </span>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal"><i></i>Live case study · 09.12.26 · v5</span>
+      <h1 class="reveal d1">A private <em>agentic workforce</em> for one family. Run from one laptop.</h1>
+      <p class="lede reveal d2">One pitch, for HNI families only: a team of AI agents that works for your household and your business, in your languages, on your own machine. This page is the live proof. Since 4 December it has run my mother's 30-year Mumbai brokerage, our family group and my own move out of a rented flat. Every number below comes from the logs. The latest entry is from tonight.</p>
+      <div class="meta reveal d3">
+        <div><span class="label">Live since</span><b>4 Dec 2026</b></div>
+        <div><span class="label">My input, days 1–3</span><b class="num">2,151 words · ≈ 56 min</b></div>
+        <div><span class="label">Model bill, days 1–3</span><b class="num">US$15.96 (≈ ₹1,484)</b></div>
+      </div>
+      <div class="btns reveal d3">
+        <a class="btn" href="#effort">How little I did <span class="ic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></a>
+        <a class="btn ghost" href="#decisions">Every decision <span class="ic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></a>
+      </div>
+    </div>
+    <div class="reveal d2">
+      <div class="shell phone"><div class="core">
+        <video id="heroVid" src="../assets/ad-english.mp4" poster="../assets/ad-english-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Property ad made by Claude, English version"></video>
+      </div></div>
+      <div class="vctl">
+        <button class="chip" data-lang="en" aria-pressed="true">English</button>
+        <button class="chip gu" data-lang="gu" aria-pressed="false">ગુજરાતી</button>
+        <button class="chip" id="snd" aria-pressed="false">Sound on</button>
+      </div>
+      <p class="cap small">The real flat, re-cut by Claude. 22-second preview.</p>
+    </div>
+  </div>
+</header>
+
+
+<section id="offer" style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>The offer · one pitch</span>
+    <h2 class="reveal d1" style="max-width:22ch">A chief of staff that never sleeps, with a <em>team</em> behind it.</h2>
+    <div class="prose reveal d2"><p>Most families with real money run it on WhatsApp, a CA, a few brokers and one tired relative. The workforce sits in the middle: it reads everything, does the maths in code, drafts in each person's language and asks before anything leaves the house.</p></div>
+    <div class="cs-offer">
+      <div class="shell reveal"><div class="core"><span class="label">Reads</span><h3>Every group, every morning</h3><p>Broker groups, family chats, statements, leases. 984 posts read and matched before breakfast on 8 Dec, in 16.8 minutes.</p></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="label">Decides with you</span><h3>Options, not opinions</h3><p>Three or more options, each with the money computed in code and a practicality score. You pick. Nothing is sent to an outsider without a yes.</p></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="label">Speaks for you</span><h3>In each person's language</h3><p>A Gujarati voice brief for a parent, English options for another, a short Hinglish note to friends. Same facts, three registers.</p></div></div>
+    </div>
+    <div class="cs-fit">
+      <div class="shell reveal"><div class="core"><span class="label">Built for</span><ul>
+        <li>Families with property, a running business and too many WhatsApp groups.</li>
+        <li>Owners who want their data on their own laptop, not a vendor's cloud.</li>
+        <li>People who decide fast but hate typing: the median ask here is a few words.</li>
+      </ul></div></div>
+      <div class="shell cs-not reveal d1"><div class="core"><span class="label">Not for</span><ul>
+        <li>Anyone who wants an app to tap. This is a team you talk to.</li>
+        <li>Fully hands-off money moves. Payments, cards and passwords stay human, by design.</li>
+        <li>Mass outreach. Every message to a person passes a pace, burst and night check.</li>
+      </ul></div></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="leverage">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>Intellectual leverage</span>
+    <h2 class="reveal d1" style="max-width:20ch">I write one sentence. A <em>team</em> does the rest.</h2>
+    <div class="cs-lev">
+      <div class="cs-levl">
+        <div class="prose reveal d2"><p>The leverage is not typing speed. It is design: which agents exist, which zone each one works in, and who checks whom. I set that up once. After that, my part is a sentence, and a yes or a no.</p><p>Pick one of my real asks for my mother's brokerage and follow it through the zones.</p></div>
+        <div class="cs-asks reveal d2" role="group" aria-label="Pick one of my asks">
+        <button type="button" class="cs-ask" data-ask="gujju" aria-pressed="true"><span class="cs-q">&ldquo;Gujju audio&rdquo;</span><span class="cs-w">2 words · 8 Dec · evening</span></button>
+        <button type="button" class="cs-ask" data-ask="deals" aria-pressed="false"><span class="cs-q">&ldquo;find 5 opportunities where deals can be made and monetized&rdquo;</span><span class="cs-w">10 words · 6 Dec · 10:38 AM</span></button>
+        <button type="button" class="cs-ask" data-ask="coach" aria-pressed="false"><span class="cs-q">&ldquo;make mom do it herself step by step 1 step at a time&rdquo;</span><span class="cs-w">13 words · 5 Dec · 7:59 PM</span></button>
+        <button type="button" class="cs-ask" data-ask="brief" aria-pressed="false"><span class="cs-q">&ldquo;Prepare a briefing audio in Gujurati in the style in an entertaining &amp; engaging way for her&rdquo;</span><span class="cs-w">17 words · 4 Dec · 7:10 AM</span></button>
+        </div>
+      </div>
+      <div class="cs-flow reveal d1" aria-live="polite">
+        <div class="cs-you"><span class="label">Me</span><p class="cs-youq">&ldquo;Gujju audio&rdquo;</p><span class="cs-youw"><b class="num">2</b> words</span></div>
+        <div class="cs-zone cs-orch" data-zone="orch"><div class="cs-zh"><span class="cs-dot"></span><b>Orchestrator</b></div><p class="cs-zd">The smart model. Plans, splits the work, reads what matters in full.</p><p class="cs-zt">Planned an evening edition and left the morning files untouched.</p></div>
+        <div class="cs-zones">
+          <div class="cs-zone" data-zone="read"><div class="cs-zh"><span class="cs-dot"></span><b>Readers</b></div><p class="cs-zd">Cheap open-weight models and code. They read at volume.</p><p class="cs-zt">Read the 955 broker posts that landed since the morning, against her open requirements.</p></div><div class="cs-zone" data-zone="make"><div class="cs-zh"><span class="cs-dot"></span><b>Makers</b></div><p class="cs-zd">Scripts, Gujarati voice, video.</p><p class="cs-zt">Wrote the Gujarati script and voiced it.</p></div><div class="cs-zone" data-zone="check"><div class="cs-zh"><span class="cs-dot"></span><b>Checkers</b></div><p class="cs-zd">Code counts, a second model judges, speech-to-text listens back.</p><p class="cs-zt">Speech-to-text listened to the end of the file before it went out.</p></div><div class="cs-zone" data-zone="guard"><div class="cs-zh"><span class="cs-dot"></span><b>Guards</b></div><p class="cs-zd">Rules in code: caps, pace, night hours, approvals.</p><p class="cs-zt">Sent from my number, logged with who approved it.</p></div>
+        </div>
+        <div class="cs-landed"><span class="label">Landed</span><p class="cs-lt">An evening brief in Gujarati: two shops that fit a buyer&#x27;s budget, two people waiting on her reply.</p></div>
+        <div class="cs-levstats" data-n="3"><div><b class="num">2</b><span>my words</span></div><div><b class="num">955</b><span>new broker posts read</span></div><div><b class="num">6:48 PM</b><span>brief on her phone</span></div></div>
+        <p class="cs-ratio">478 posts read for every word I typed.</p>
+      </div>
+    </div>
+    <p class="cs-nudge reveal">Where would this break for your family, or your business? If this page reached you on WhatsApp, the reply button is the contact form.</p>
+  </div>
+</section>
+
+<section id="live">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>Live log · Tuesday 8 Dec 2026</span>
+    <h2 class="reveal d1" style="max-width:24ch">One day, logged. Including what <em>broke</em>.</h2>
+    <div class="prose reveal d2"><p>Names of family, friends, brokers and the landlord are left out. Times and amounts are from the send log and the code that did the maths.</p></div>
+    <div class="cs-stats">
+      <div class="shell reveal"><div class="core"><b class="num">51</b><span>messages and files sent by agents across the day, each one logged with who approved it.</span></div></div>
+      <div class="shell reveal d1"><div class="core"><b class="num">2</b><span>Gujarati audio briefs to my mother: morning and evening.</span></div></div>
+      <div class="shell reveal d2"><div class="core"><b class="num">₹12,350</b><span>the most one option saves on a ₹150,000 deposit, against the landlord's ask.</span></div></div>
+      <div class="shell reveal d3"><div class="core"><b class="num">≈ US$0.6</b><span>model spend for both briefs together.</span></div></div>
+    </div>
+    <div class="cs-live">
+      <div class="shell reveal"><div class="core"><span class="cs-t">7:31 AM</span><div><h3>The scheduled brief stalled</h3><p>The 7:30 run asked for a browser approval nobody was awake to give, so it read nothing and sent nothing. That is the safe failure. Root cause found by noon: every run starts fresh, and this task ran in a mode that asks. The fix is one setting, and it is the owner's to click.</p></div><span class="cs-tag cs-warn">failed safe</span></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="cs-t">9:52 AM</span><div><h3>Brief rebuilt and sent anyway</h3><p>On a five-word ask from me: 239 chats read, 984 broker posts matched against her open requirements, a 1 minute 28 second Gujarati audio, checked by speech-to-text against the script, then sent.</p></div><span class="cs-tag">done</span></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="cs-t">6:48 PM</span><div><h3>An evening edition</h3><p>Two words from me: "Gujju audio". 955 new posts since the morning, two shops that fit a buyer's budget, two people waiting on her reply. Morning files untouched; the evening ones are new versions.</p></div><span class="cs-tag">done</span></div></div>
+      <div class="shell reveal"><div class="core"><span class="cs-t">7:20 PM</span><div><h3>A budget number, corrected in the open</h3><p>The agent had reported the model balance as nearly empty. A live check showed it wrong. It said so, showed the real figure, and raised a spending cap only after a one-tap yes.</p></div><span class="cs-tag">done</span></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="cs-t">8:27 PM</span><div><h3>A landlord wanted ₹50,000 first</h3><p>The agent read the lease photos (rent, deposit, the clause that says dues come out of the deposit) and the chat history, then sent my father three options: ₹100,000, ₹105,000, ₹110,000 or ₹112,350 back, each with the exact message to the landlord. English for him, Gujarati for my mother, a chart for both.</p></div><span class="cs-tag">done</span></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="cs-t">8:56 PM</span><div><h3>Friends asked, in their register</h3><p>A short Hinglish note to two friends. One answered in 6 minutes: actual bills, cut from the deposit. A former flatmate added a point the agent had missed. Both inputs went back to the family group within the hour.</p></div><span class="cs-tag">done</span></div></div>
+      <div class="shell reveal"><div class="core"><span class="cs-t">9:58 PM</span><div><h3>Night rule: the agent stopped reading</h3><p>No pick from my father yet, and no lease PDF. Nothing went to the landlord. Chats are not read from 10 PM to 4 AM unless I ask in the last 30 minutes.</p></div><span class="cs-tag cs-warn">waiting on a human</span></div></div>
+    </div>
+    <div class="shell notzero reveal" style="margin-top:22px"><div class="core">
+      <span class="label">What the guards did today</span>
+      <ul>
+        <li>Held a message for about three minutes so a group did not get pinged in a burst.</li>
+        <li>Refused a fourth message to the same group in 30 minutes until I typed the words myself.</li>
+        <li>Failed a chart for low contrast and text overlap before anyone saw it. The second version shipped.</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<section id="effort">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>00 · My effort · first 3 days</span>
+    <h2 class="reveal d1" style="max-width:22ch">2,151 words from me. 3,844 actions from <em>Claude</em>.</h2>
+    <div class="prose reveal d2"><p>Over three days I typed about as much as two long emails. 44% of my messages were five words or fewer, and 14 were just "go". The reading, writing, voicing, filming, checking and sending ran without me. My part shrank every day.</p></div>
+    <div class="effort">
+      <div class="shell lever reveal"><div class="core">
+        <span class="label">The lever: a small push on a long arm lifts a heavy load</span>
+        <svg viewBox="0 0 640 280" role="img" aria-label="A lever: a tiny block on the long arm lifts a tall stack on the short arm">
+          <line x1="0" y1="264" x2="640" y2="264" stroke="rgba(23,20,15,.16)" stroke-width="2"/>
+          <path d="M466 200 L432 264 L500 264 Z" fill="#17140F"/>
+          <g class="beam">
+            <rect x="24" y="191" width="596" height="10" rx="5" fill="#38322A"/>
+            <rect x="32" y="165" width="26" height="26" rx="6" fill="#1B3687"/>
+            <rect x="500" y="172" width="24" height="16" rx="3" fill="#7A3819" opacity="0.55"/><rect x="527" y="172" width="24" height="16" rx="3" fill="#1B3687" opacity="0.66"/><rect x="554" y="172" width="24" height="16" rx="3" fill="#3F5236" opacity="0.78"/><rect x="581" y="172" width="24" height="16" rx="3" fill="#38322A" opacity="0.89"/><rect x="500" y="153" width="24" height="16" rx="3" fill="#1B3687" opacity="1.00"/><rect x="527" y="153" width="24" height="16" rx="3" fill="#3F5236" opacity="0.55"/><rect x="554" y="153" width="24" height="16" rx="3" fill="#38322A" opacity="0.66"/><rect x="581" y="153" width="24" height="16" rx="3" fill="#7A3819" opacity="0.78"/><rect x="500" y="134" width="24" height="16" rx="3" fill="#3F5236" opacity="0.89"/><rect x="527" y="134" width="24" height="16" rx="3" fill="#38322A" opacity="1.00"/><rect x="554" y="134" width="24" height="16" rx="3" fill="#7A3819" opacity="0.55"/><rect x="581" y="134" width="24" height="16" rx="3" fill="#1B3687" opacity="0.66"/><rect x="500" y="115" width="24" height="16" rx="3" fill="#38322A" opacity="0.78"/><rect x="527" y="115" width="24" height="16" rx="3" fill="#7A3819" opacity="0.89"/><rect x="554" y="115" width="24" height="16" rx="3" fill="#1B3687" opacity="1.00"/><rect x="581" y="115" width="24" height="16" rx="3" fill="#3F5236" opacity="0.55"/><rect x="500" y="96" width="24" height="16" rx="3" fill="#7A3819" opacity="0.66"/><rect x="527" y="96" width="24" height="16" rx="3" fill="#1B3687" opacity="0.78"/><rect x="554" y="96" width="24" height="16" rx="3" fill="#3F5236" opacity="0.89"/><rect x="581" y="96" width="24" height="16" rx="3" fill="#38322A" opacity="1.00"/><rect x="500" y="77" width="24" height="16" rx="3" fill="#1B3687" opacity="0.55"/><rect x="527" y="77" width="24" height="16" rx="3" fill="#3F5236" opacity="0.66"/><rect x="554" y="77" width="24" height="16" rx="3" fill="#38322A" opacity="0.78"/><rect x="581" y="77" width="24" height="16" rx="3" fill="#7A3819" opacity="0.89"/><rect x="500" y="58" width="24" height="16" rx="3" fill="#3F5236" opacity="1.00"/><rect x="527" y="58" width="24" height="16" rx="3" fill="#38322A" opacity="0.55"/><rect x="554" y="58" width="24" height="16" rx="3" fill="#7A3819" opacity="0.66"/><rect x="581" y="58" width="24" height="16" rx="3" fill="#1B3687" opacity="0.78"/><rect x="500" y="39" width="24" height="16" rx="3" fill="#38322A" opacity="0.89"/><rect x="527" y="39" width="24" height="16" rx="3" fill="#7A3819" opacity="1.00"/><rect x="554" y="39" width="24" height="16" rx="3" fill="#1B3687" opacity="0.55"/><rect x="581" y="39" width="24" height="16" rx="3" fill="#3F5236" opacity="0.66"/><rect x="500" y="20" width="24" height="16" rx="3" fill="#7A3819" opacity="0.78"/><rect x="527" y="20" width="24" height="16" rx="3" fill="#1B3687" opacity="0.89"/><rect x="554" y="20" width="24" height="16" rx="3" fill="#3F5236" opacity="1.00"/><rect x="581" y="20" width="24" height="16" rx="3" fill="#38322A" opacity="0.55"/>
+          </g>
+        </svg>
+        <div class="lcap">
+          <div><b class="num">2,151</b><span>words from me: 1,673 in 68 messages, 478 in 32 pop-up answers. About 56 minutes in all.</span></div>
+          <div class="r"><b class="num">3,844</b><span>actions by Claude and its helpers: reading files, running code, calling models, sending.</span></div>
+        </div>
+      </div></div>
+      <div>
+        <div class="reveal"><span class="label" style="display:block;margin-bottom:14px">For every message or tap from me</span>
+          <div class="ratio num">38<small> actions by Claude</small></div>
+          <p class="statp">3,844 actions against my 68 messages and 32 pop-up answers. Separately, 3,416 calls went to cheap models on OpenRouter.</p>
+        </div>
+        <div class="shell days reveal" style="margin-top:22px"><div class="core">
+          <span class="label">Day one took 49 minutes of me. Day three took 1 minute.</span>
+          <div class="dleg"><span><i class="c-me"></i>My minutes</span><span><i style="background:var(--clay)"></i>Claude's actions</span></div>
+          <div class="dbar"><span class="dd">4 Dec</span><div class="tk"><span class="tr"><span class="fi m" style="--v:1.000;display:block"></span></span><span class="v">49 min</span></div><div class="tk"><span class="tr"><span class="fi a" style="--v:1.000;display:block"></span></span><span class="v">2,334</span></div></div>
+          <div class="dbar"><span class="dd">5 Dec</span><div class="tk"><span class="tr"><span class="fi m" style="--v:0.126;display:block"></span></span><span class="v">6 min</span></div><div class="tk"><span class="tr"><span class="fi a" style="--v:0.394;display:block"></span></span><span class="v">919</span></div></div>
+          <div class="dbar"><span class="dd">6 Dec</span><div class="tk"><span class="tr"><span class="fi m" style="--v:0.024;display:block"></span></span><span class="v">1 min</span></div><div class="tk"><span class="tr"><span class="fi a" style="--v:0.253;display:block"></span></span><span class="v">591</span></div></div>
+        </div></div>
+        <div class="estats">
+          <div class="shell reveal"><div class="core"><b class="num">41</b><span>messages and files delivered: 30 in the firm's own group, 11 to her directly.</span></div></div>
+          <div class="shell reveal d1"><div class="core"><b class="num">29 of 41</b><span>Claude sessions on this work ran with no message from a human.</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="myasks">
+      <div class="shell reveal"><div class="core"><span class="label">04 Dec · 7:10 AM · 17 words from me</span><q>Prepare a briefing audio in Gujurati in the style in an entertaining &amp; engaging way for her</q><p>16 minutes later, a Gujarati audio brief was on her phone.</p></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="label">05 Dec · 7:59 PM · 13 words from me</span><q>make mom do it herself step  by step 1 step at a time</q><p>A one-step-at-a-time guide in her own group. Claude coaches; she forwards. Step 1 is still waiting.</p></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="label">06 Dec · 10:38 AM · 10 words from me</span><q>find 5 opportunities where deals can be made and monetized</q><p>33 minutes later, five deals in a Gujarati voice note, each with an owner on the team.</p></div></div>
+    </div>
+
+    <div class="shell notzero reveal"><div class="core">
+      <span class="label">Where my effort was not zero</span>
+      <ul>
+        <li>Linking her WhatsApp took one QR scan with her phone.</li>
+        <li>Two mornings, the scheduled Gujarati brief stalled on a permission prompt nobody was there to answer. The fix is one setting change, and it is mine to click.</li>
+        <li>Anything that speaks to another person still needs a human yes. That one is on purpose.</li>
+        <li>Leads recorded so far: 0. Revenue so far: ₹0. The work got cheap. It has not made money yet.</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>01 · Decisions and actions</span>
+    <h2 class="reveal d1" style="max-width:22ch">70 decisions in three days. Each one, and what <em>happened next</em>.</h2>
+    <div class="prose reveal d2"><p>Who decided, in their own words where they are safe to publish, and what Claude did about it. Declined ideas and failures stay in. They are part of the product.</p></div>
+    <div class="dsum">
+      <div class="shell reveal"><div class="core">
+        <span class="label">Who decided</span>
+        <div class="sbar" aria-hidden="true"><i class="c-me" style="width:68.57%"></i><i class="c-her" style="width:17.14%"></i><i class="c-partner" style="width:1.43%"></i><i class="c-claude" style="width:12.86%"></i></div>
+        <div class="slegend"><span><i class="c-me"></i>Me 48 (69%)</span><span><i class="c-her"></i>Her (the owner) 12 (17%)</span><span><i class="c-partner"></i>Her partner 1 (1%)</span><span><i class="c-claude"></i>Claude, default taken 9 (13%)</span></div>
+      </div></div>
+      <div class="shell reveal d1"><div class="core">
+        <span class="label">What happened</span>
+        <div class="sbar" aria-hidden="true"><i class="c-done" style="width:71.43%"></i><i class="c-pending" style="width:18.57%"></i><i class="c-declined" style="width:5.71%"></i><i class="c-failed" style="width:4.29%"></i></div>
+        <div class="slegend"><span><i class="c-done"></i>Done 50 (71%)</span><span><i class="c-pending"></i>Waiting 13 (19%)</span><span><i class="c-declined"></i>Said no 4 (6%)</span><span><i class="c-failed"></i>Failed 3 (4%)</span></div>
+      </div></div>
+    </div>
+    <div class="dfil reveal" role="group" aria-label="Filter decisions">
+      <span class="label">Show</span>
+      <button class="chip" data-f="all" aria-pressed="true">All 70</button>
+      <button class="chip" data-k="w" data-f="me" aria-pressed="false">Mine 48</button>
+      <button class="chip" data-k="w" data-f="her" aria-pressed="false">Hers 12</button>
+      <button class="chip" data-k="w" data-f="partner" aria-pressed="false">Her partner&#x27;s 1</button>
+      <button class="chip" data-k="w" data-f="claude" aria-pressed="false">Claude&#x27;s defaults 9</button>
+      <button class="chip" data-k="s" data-f="done" aria-pressed="false">Done 50</button>
+      <button class="chip" data-k="s" data-f="pending" aria-pressed="false">Waiting 13</button>
+      <button class="chip" data-k="s" data-f="declined" aria-pressed="false">Said no 4</button>
+      <button class="chip" data-k="s" data-f="failed" aria-pressed="false">Failed 3</button>
+    </div>
+    <p class="small reveal" style="margin-top:14px">Showing 60 of the 70 decisions, plus one failed run. The other 10 stay private: family and health matters, and the identities of clients and brokers.</p>
+    <div class="dlist">
+      <div class="dday reveal"><h3>Thu 4 Dec <span>38 shown</span></h3><ol>
+        <li class="drow" data-who="me" data-st="done"><time>06:55</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>I want everything to be in one profile, but I want it to be managed by Claude.</q><span class="act">Her WhatsApp was linked as one more device in that profile. The link dropped once, when two tabs fought over one session, and was back in 7 minutes with her unread messages untouched.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>07:00</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Analyze her real estate chats / deep dive</q><span class="act">The full history was read from the browser&#x27;s own storage, without opening a chat: 42,385 messages.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>07:00</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Use Jev for cheap classification / OpenRouter for cheap OpenWeight models LLM</q><span class="act">Three lanes ran in parallel on cheap models: market, people and rules. US$2.56 of a US$20 budget was spent by 8:15 AM.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>07:10</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Prepare a briefing audio in Gujurati in the style in an entertaining &amp; engaging way for her</q><span class="act">The first Gujarati brief went out at 7:26 AM. A hidden length limit cut it at 2 min 24 s, so she heard 3 of 10 ideas. The next brief recapped the rest.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>07:15</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Orchestrate running a Real estate business with Opus 5.5 or Fable 5.2 on top and worker bees at the bottom</q><span class="act">Claude wrote the queen-and-worker-bees design described further down.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>08:00</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>send a update audio in Guj to mom rn so she can see power of Claude AI. Give her 5-10 option in audio on what else can be done</q><span class="act">Brief 2 went out at 8:48 AM: 4½ minutes, ending in five yes-or-no questions.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>08:10</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><span class="what">Raised the spend cap on the model key.</span><span class="act">The change had not saved. Claude saved it and checked the key again.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>08:45</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>These learnings will be specific to Real estatte industry as well as Indian business.</q><span class="act">Claude wrote a 7-step playbook, so the same setup can move to a second family business.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="declined"><time>08:55</time><span class="whocol"><span class="who me">Me</span><span class="how">pop-up</span></span><div><q>You do all, I just demand</q><span class="act">Claude still did not send the text version of her five questions. A style guard had blocked it, and switching a guard off is not an agent&#x27;s call. The audio already carried all five.</span></div><span class="st declined">Said no</span></li>
+        <li class="drow" data-who="her" data-st="declined"><time>09:06</time><span class="whocol"><span class="who her">Her</span><span class="how">WhatsApp</span></span><div><q>1 - na / 2 - na / 3 -na</q><span class="act">She said no to three ideas that would message other brokers for her. Nothing was sent, and the daily brief never raises them again.</span></div><span class="st declined">Said no</span></li>
+        <li class="drow" data-who="her" data-st="done"><time>09:06</time><span class="whocol"><span class="who her">Her</span><span class="how">WhatsApp</span></span><div><q>4 - ha</q><span class="act">An 8:30 AM Gujarati audio every morning, built as a scheduled task with a written runbook.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="her" data-st="done"><time>09:06</time><span class="whocol"><span class="who her">Her</span><span class="how">WhatsApp</span></span><div><q>5 - ha</q><span class="act">Her 10 noisiest groups were muted 22 minutes later. 84% to 98% of their posts were repeats. No chat was opened.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>09:10</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Good Gujju with emotions and live expressions in explanation is important.</q><span class="act">The voice style and a 5-minute cap went into the runbook.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>09:30</time><span class="whocol"><span class="who me">Me</span><span class="how">pop-up</span></span><div><q>Run sends it (Recommended)</q><span class="act">My own standing rule says scheduled runs never send. Her morning audio became the one named exception, and every send logs her yes and mine.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="claude" data-st="done"><time>10:30</time><span class="whocol"><span class="who claude">Claude</span><span class="how">default</span></span><div><span class="what">Set a budget floor for shop leads in the daily brief.</span><span class="act">Marked &quot;open to change&quot; for a human to correct.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>11:15</time><span class="whocol"><span class="who me">Me</span><span class="how">pop-up</span></span><div><q>Read + their-yes actions (Recommended)</q><span class="act">A rule for both parents&#x27; accounts: read freely, mute only on their own yes, never send from their phones.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="her" data-st="done"><time>12:13</time><span class="whocol"><span class="who her">Her</span><span class="how">WhatsApp</span></span><div><span class="what">Asked to remove an ex-employee&#x27;s number from the logo.</span><span class="act">The logo strip was rebuilt with the two partners&#x27; numbers.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="her" data-st="done"><time>12:26</time><span class="whocol"><span class="who her">Her</span><span class="how">action</span></span><div><span class="what">Created a WhatsApp group of her own for the firm.</span><span class="act">It became the one channel for firm work, kept apart from the family group.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>12:50</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Build 2 knowledge systems which aid in decision making</q><span class="act">Two separate knowledge bases, family and firm. The firm&#x27;s has facts, registers, playbooks and a decision log.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>13:05</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><span class="what">Corrected which partner runs which desk.</span><span class="act">The old facts were closed, not overwritten, so the history of the mistake stays.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>13:38</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><span class="what">Barred my own WhatsApp number from posting in the firm group.</span><span class="act">A hard block in code, not a promise in a prompt.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>13:55</time><span class="whocol"><span class="who me">Me</span><span class="how">pop-up</span></span><div><q>Mummy&#x27;s WhatsApp (Recommended)</q><span class="act">A send guard in code: her account only, the firm group only, a &quot;Claude:&quot; prefix, 30 seconds between items, at most 3 items per 30 minutes.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="failed"><time>13:55</time><span class="whocol"><span class="who me">Me</span><span class="how">pop-up</span></span><div><span class="what">Picked Gujarati for an ad offer to two brokers.</span><span class="act">Overtaken: both had already left the group.</span></div><span class="st failed">Failed</span></li>
+        <li class="drow" data-who="me" data-st="pending"><time>14:05</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Don&#x27;t add Diya and Indian flavour to new year. Make it Western style</q><span class="act">Five New Year card options, D to H. Her pick has not come yet.</span></div><span class="st pending">Waiting</span></li>
+        <li class="drow" data-who="me" data-st="pending"><time>14:09</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><span class="what">Asked her partner, from my mother&#x27;s account, whether her number runs the firm&#x27;s Instagram.</span><span class="act">One message, delivered. No answer recorded.</span></div><span class="st pending">Waiting</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>14:20</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Send stuff on Group in parallel for review and inputs</q><span class="act">Nine items reached the firm group in two hours, through the guard. Replies: zero.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="claude" data-st="done"><time>14:31</time><span class="whocol"><span class="who claude">Claude</span><span class="how">default</span></span><div><span class="what">Started a bulk read of 6,164 unique broker posts.</span><span class="act">Estimated at US$0.34, it cost US$3.49, because the model thinks before it answers. A US$5 cap in code held. Now every estimate starts with a 1% paid pilot.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="her" data-st="declined"><time>16:24</time><span class="whocol"><span class="who her">Her</span><span class="how">WhatsApp</span></span><div><q>Pl change colour / Black don&#x27;t want</q><span class="act">The English plan video was held. Every card had a dark background.</span></div><span class="st declined">Said no</span></li>
+        <li class="drow" data-who="me" data-st="pending"><time>16:30</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Do AB test with her and ask her to fix a format and brand colors, tone &amp; guidelines.</q><span class="act">One sheet: the same card in 4 colour palettes, &quot;reply 1 to 4&quot;. No pick yet.</span></div><span class="st pending">Waiting</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>17:20</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Keep this notes and data limited to Mom&#x27;s folder and usecase</q><span class="act">All the details moved into her folder. Other logs keep only a pointer.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>17:30</time><span class="whocol"><span class="who me">Me</span><span class="how">pop-up</span></span><div><q>demand desk now + 60-day high-ticket radar</q><span class="act">A research paper on the Mumbai deal chain, with agents for each step and three worked examples in code.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>18:05</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Ask for such clarification when getting input of requirement</q><span class="act">The new-requirement playbook gained a step zero: six must-ask items (use, permission, size, road, area, budget), asked in one numbered message before any search.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="partner" data-st="done"><time>18:41</time><span class="whocol"><span class="who partner">Partner</span><span class="how">WhatsApp</span></span><div><span class="what">Posted a new 1 BHK sale mandate with a phone walkthrough video.</span><span class="act">Claude read it as the signal for an ad.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>20:00</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Use AI to make a cinematic level property ad that propels people to buy</q><span class="act">A 30-second ad with AI camera moves started from her real video. US$2.97.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>20:40</time><span class="whocol"><span class="who me">Me</span><span class="how">pop-up</span></span><div><q>Post now, clean forward (Recommended) / Drop the line</q><span class="act">Posted at 8:49 PM, without the price-per-square-foot line.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="her" data-st="done"><time>21:02</time><span class="whocol"><span class="who her">Her</span><span class="how">WhatsApp</span></span><div><q>Pl use orignal video</q><span class="act">Version 2 was rebuilt on the real footage for US$0 and posted at 9:21 PM. Later her note and version 2 were both deleted from the group. Who deleted them is not recorded.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>21:10</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>now</q><span class="act">The guard&#x27;s 9 PM cutoff turned out to be an agent&#x27;s default, not my rule. It was widened on my word.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="pending"><time>21:28</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>If she has a list ready - I can cutomize a message for each and everyone and send them</q><span class="act">Two Gujarati texts to her partner: the plan, and five steps to make a business short link.</span></div><span class="st pending">Waiting</span></li>
+      </ol></div>
+      <div class="dday reveal"><h3>Fri 5 Dec <span>16 shown</span></h3><ol>
+        <li class="drow" data-who="me" data-st="done"><time>01:10</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Write a 2-3 page product brief case study on how Claude was used to tackle Mumbai sub-urban real estate industry.</q><span class="act">This page, version 1, went live at 1:40 AM.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>09:43</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><span class="what">Typed a retry after the 7:30 AM brief stalled.</span><span class="act">It went out at 10:30, two hours late. A split emoji had crashed one script, and that is fixed.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>10:10</time><span class="whocol"><span class="who me">Me</span><span class="how">pop-up</span></span><div><q>Remove both names (Recommended)</q><span class="act">The firm&#x27;s name and my byline came off this page. The logo was blurred in 2 videos and 6 images. Live check: 0 mentions.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="her" data-st="done"><time>12:48</time><span class="whocol"><span class="who her">Her</span><span class="how">WhatsApp</span></span><div><q>Pl make me lead generate advertisement</q><span class="act">A Meta ads fact base, a 4 BHK ad draft in English and Gujarati, and a 2-minute Gujarati video with four numbered questions for her. The four answers have not come.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>16:05</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Brain storm with Mom on how Paid marketing can be done on Instagram and Facebook</q><span class="act">Folded into the same work.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="claude" data-st="done"><time>16:15</time><span class="whocol"><span class="who claude">Claude</span><span class="how">default</span></span><div><span class="what">Read &quot;US$20&quot; as the cap on its own tool spend, not on her ad money.</span><span class="act">Flagged as open to change.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="claude" data-st="failed"><time>16:23</time><span class="whocol"><span class="who claude">Claude</span><span class="how">default</span></span><div><span class="what">Read a ₹5,000 ad budget as all-in.</span><span class="act">Wrong. Corrected 3 minutes later.</span></div><span class="st failed">Failed</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>16:26</time><span class="whocol"><span class="who me">Me</span><span class="how">pop-up</span></span><div><q>Plus GST (₹5,900)</q><span class="act">₹5,000 to Meta plus ₹900 GST: ₹500 a day for 10 days, 14 to 33 chats expected from published benchmarks.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>16:35</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Send the plan to Mummy in Gujarati audio / Show example ad videos in diff languges</q><span class="act">A 1 min 50 s Gujarati audio, and a 25-second sample of one ad in Gujarati, Hindi and English, sent to her own chat.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="claude" data-st="pending"><time>16:54</time><span class="whocol"><span class="who claude">Claude</span><span class="how">default</span></span><div><span class="what">Marked the 4 BHK ad as a draft.</span><span class="act">It goes out only after the builder sends the project&#x27;s registration number and QR code.</span></div><span class="st pending">Waiting</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>16:59</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Make this into super polished for the local market. Make it high quality for sharing</q><span class="act">Three rental videos from a broker&#x27;s walkthrough: English A, English B and Gujarati. US$0.11.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>17:05</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>Build that intelligence and use WhatsApp as a market ecosystem / Do AB tests subtly</q><span class="act">A listing-intelligence script and an ROI board. A/B rule: 10 leads and a 2× gap before anyone calls a winner.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="her" data-st="done"><time>19:36</time><span class="whocol"><span class="who her">Her</span><span class="how">voice note</span></span><div><span class="what">Voice notes: the ad forgot the firm&#x27;s 30 years and the building&#x27;s height.</span><span class="act">A Gujarati reply at 7:50 PM, and a new ad version with both facts for US$0.04.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="done"><time>19:37</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>&lt;&lt;go respond</q><span class="act">The three rental videos reached the firm group with forward-ready captions.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="her" data-st="done"><time>19:38</time><span class="whocol"><span class="who her">Her</span><span class="how">voice note</span></span><div><span class="what">Asked which office of hers the morning brief meant.</span><span class="act">Claude&#x27;s mistake: it was a listing she has for rent, not her office. The wording rule is fixed.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="pending"><time>19:59</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>make mom do it herself step  by step 1 step at a time</q><span class="act">Step 1 went at 8 PM: forward video A to five broker groups, then reply &quot;1&quot;. Not done yet.</span></div><span class="st pending">Waiting</span></li>
+      </ol></div>
+      <div class="dday reveal"><h3>Sat 6 Dec <span>6 shown</span></h3><ol>
+        <li class="drow" data-who="run" data-st="failed"><time>07:30</time><span class="whocol"><span class="who run">Scheduled run</span><span class="how">action</span></span><div><span class="what">The scheduled 8:30 AM brief did not run.</span><span class="act">It waited on a permission prompt nobody was there to answer, and the app gave up after 49 minutes. No audio, US$0.</span></div><span class="st failed">Failed</span></li>
+        <li class="drow" data-who="me" data-st="pending"><time>10:38</time><span class="whocol"><span class="who me">Me</span><span class="how">typed</span></span><div><q>find 5 opportunities where deals can be made and monetized … Don&#x27;t take it on [me] or Claude. Tell that Claude can help, but they have to do it.</q><span class="act">Five deals in a 3-minute Gujarati voice note to the firm group, each with an owner on the team. Scan US$0.36, voice about US$0.25.</span></div><span class="st pending">Waiting</span></li>
+        <li class="drow" data-who="claude" data-st="pending"><time>10:45</time><span class="whocol"><span class="who claude">Claude</span><span class="how">default</span></span><div><span class="what">Told me the model key had about US$2.90 left.</span><span class="act">So the US$20 budget could not be spent. Only I can raise the cap.</span></div><span class="st pending">Waiting</span></li>
+        <li class="drow" data-who="claude" data-st="done"><time>11:08</time><span class="whocol"><span class="who claude">Claude</span><span class="how">default</span></span><div><span class="what">Assumed fees of 1% of a sale and one month&#x27;s rent.</span><span class="act">Labelled as an assumption, not the firm&#x27;s terms.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="claude" data-st="pending"><time>11:11</time><span class="whocol"><span class="who claude">Claude</span><span class="how">default</span></span><div><span class="what">Found a broker&#x27;s post and the firm&#x27;s own ad quoting different rents for one flat.</span><span class="act">Flagged it instead of picking one. The voice note asks her which is right.</span></div><span class="st pending">Waiting</span></li>
+        <li class="drow" data-who="claude" data-st="done"><time>11:11</time><span class="whocol"><span class="who claude">Claude</span><span class="how">default</span></span><div><span class="what">Folded the step-1 reminder into the voice note.</span><span class="act">The guard&#x27;s 3-per-30-minutes window was already used.</span></div><span class="st done">Done</span></li>
+        <li class="drow" data-who="me" data-st="pending"><time>11:48</time><span class="whocol"><span class="who me">Me</span><span class="how">pop-up</span></span><div><q>Bypass mode (Recommended)</q><span class="act">Claude fixed what it could (a missing command path) and wrote down the cause. The permission change itself is mine to click.</span></div><span class="st pending">Waiting</span></li>
+      </ol></div>
+      <p class="dnone" id="dempty" hidden>No decisions match both filters.</p>
+    </div>
+  </div>
+</section>
+
+<section id="numbers" style="padding-top:24px">
+  <div class="wrap"><span class="eyebrow reveal" style="margin-bottom:22px"><i></i>02 · Day one in numbers</span></div>
+  <div class="wrap bento">
+    <div class="shell b1 reveal"><div class="core ink">
+      <span class="label">Read in 16 minutes</span>
+      <div>
+        <div class="stat num">42,385</div>
+        <p class="statp">messages of her WhatsApp history, read from the browser's own storage. Not one chat was opened, so not one blue tick changed on her phone.</p>
+      </div>
+    </div></div>
+    <div class="shell b2 reveal d1"><div class="core"><div class="stat">5½<small> min</small></div><p class="statp">to sort 9,723 unique broker posts with Jev, for US$0.32.</p></div></div>
+    <div class="shell b3 reveal d2"><div class="core"><div class="stat">18<small> min</small></div><p class="statp">from a Gujarati voice brief to her five decisions.</p></div></div>
+    <div class="shell b4 reveal d1"><div class="core"><div class="stat num" style="font-family:var(--serif)">$11.91</div><p class="statp">the full model bill for the day. About ₹1,100.</p></div></div>
+    <div class="shell b5 reveal d2"><div class="core"><div class="stat">₹0</div><p class="statp">new model spend on the ad version built from her feedback.</p></div></div>
+    <div class="shell b6 reveal"><div class="core">
+      <div><span class="label">One ad, three languages</span><p class="statp" style="margin-top:6px">Same flat, same 30 seconds, voiced for the person who watches it.</p></div>
+      <div class="langs"><span class="lang">Hinglish</span><span class="lang">English</span><span class="lang gu">ગુજરાતી</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap split">
+    <div class="sticky">
+      <span class="eyebrow reveal"><i></i>03 · The problem</span>
+      <h2 class="reveal d1">Information overload, sold by the <em>square foot</em>.</h2>
+    </div>
+    <div>
+      <div class="prose reveal">
+        <p>Resale and rental property in Mumbai's western suburbs moves through brokers, and brokers move through WhatsApp. Every morning, hundreds of groups fill up with the same listings, forwarded again and again. The signal is in there: a new buyer, a price cut, a shop that just came free. Finding it takes hours.</p>
+        <p>The owner is not a "tech person". She thinks in Gujarati, decides fast, and would rather listen than read. Any tool that asks her to learn an app is dead on arrival.</p>
+      </div>
+      <div class="shell reveal" style="margin-top:34px"><div class="core">
+        <span class="label">Of every 100 group posts, 65 are copies</span>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <div class="legend"><span><i style="background:var(--navy)"></i>New: 9,723 posts</span><span><i style="background:#D9D1C3"></i>Repeats: the other 17,923</span></div>
+        <p class="small" style="margin-top:10px">27,646 group posts over three months, 357 group chats. Copies removed by code before any model saw them.</p>
+      </div></div>
+      <div class="shell goal reveal"><div class="core">
+        <span class="label">Product goal</span>
+        <p style="margin-top:8px">Turn the WhatsApp flood into decisions she can make by voice, without learning one new app.</p>
+      </div></div>
+      <div class="reveal" style="margin-top:22px">
+        <span class="label">Who it serves</span>
+        <div class="users"><span>The owner, commercial desk</span><span>Her partner, residential desk</span><span>The broker network</span><span>Buyers and tenants</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="system" style="background:linear-gradient(#F6F1E7,#F1EADD)">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>04 · The system</span>
+    <h2 class="reveal d1" style="max-width:20ch">One queen, many worker bees, and a guard that says <em>no</em>.</h2>
+    <div class="prose reveal d2">
+      <p>Claude Code, on Opus 5.5, is the queen. It plans, writes and judges. It reads digests, not the raw flood. Cheap models do the reading in bulk, at about a hundredth of the price per token. Plain code does every sum and every median, because a language model should never be trusted with a median. Every message that leaves goes through a guard written in code, not in a prompt.</p>
+    </div>
+    <div class="arch">
+      <div class="tier reveal"><div class="node"><span class="label">Input</span><b>Her WhatsApp</b><p>42,385 messages, read from the browser's local storage on the laptop</p></div></div>
+      <div class="link"></div>
+      <div class="tier reveal"><div class="node queen"><span class="label">The queen</span><b>Claude Code · Opus 5.5</b><p>Plans the day, writes in Gujarati, judges every draft. Sonnet and Haiku helpers run lanes in parallel.</p></div></div>
+      <div class="link"></div>
+      <div class="tier reveal"><div class="bees">
+        <div class="bee"><div class="hex"></div><b>Jev</b><span>sorts every post with typed answers</span></div>
+        <div class="bee"><div class="hex"></div><b>Qwen3 · DeepSeek</b><span>pull out area, size, price</span></div>
+        <div class="bee"><div class="hex" style="background:var(--ink)"></div><b>Python</b><span>dedupes, counts, finds medians, matches</span></div>
+        <div class="bee"><div class="hex" style="background:var(--clay)"></div><b>ElevenLabs v4</b><span>speaks Gujarati with emotion</span></div>
+        <div class="bee"><div class="hex" style="background:var(--clay)"></div><b>Veo · Lyria</b><span>films camera moves, scores music</span></div>
+      </div></div>
+      <div class="link"></div>
+      <div class="tier reveal"><div class="node guard"><span class="label">The guard (Python)</span><b>Own group only · "Claude:" prefix</b><p>30 seconds between sends · 3 items per 30 minutes · nothing from midnight to 8 AM · every send logged</p></div></div>
+      <div class="link"></div>
+      <div class="tier reveal"><div class="node her"><span class="label">The human</span><b>Her answer, by voice or one line</b><p>"1 – na, 4 – ha." Nothing goes out to another person without her yes.</p></div></div>
+    </div>
+    <div class="principles">
+      <div class="shell reveal"><div class="core"><h3>The expensive model thinks</h3><p>Opus reads digests, not 42,385 raw messages. That keeps the smart model on judgement and the bill small.</p></div></div>
+      <div class="shell reveal d1"><div class="core"><h3>Cheap models read</h3><p>Open-weight models on OpenRouter read in bulk, with data collection turned off on every call.</p></div></div>
+      <div class="shell reveal d2"><div class="core"><h3>Code counts</h3><p>Every number on this page came from a script, a ledger or a log. No model did arithmetic.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="market">
+  <div class="wrap">
+    <div class="split">
+      <div class="sticky">
+        <span class="eyebrow reveal"><i></i>05 · Intelligence</span>
+        <h2 class="reveal d1">The whole market, read before breakfast, for <em>US$2.64</em>.</h2>
+        <div class="prose reveal d2">
+          <p>The first pass covered three months of group traffic. Code removed the copies, which left 9,723 unique posts. Jev sorted all of them in 5 minutes 29 seconds, on 16 parallel workers. Qwen3-235B then pulled the fields out of each one. The lane was done by 8:15 AM, 73 minutes after the link.</p>
+          <p>That afternoon a deeper read took one full month of 51 broker groups and turned it into a table.</p>
+        </div>
+      </div>
+      <div>
+        <div class="shell jev reveal"><div class="core">
+          <span class="label">How Jev sorts a post</span>
+          <p class="small" style="margin-top:6px">Jev, TypeSafe's System One model, does not write paragraphs. It answers typed multiple-choice questions with a probability for each answer. Code can trust that, and combine it.</p>
+          <div class="post">Available 2 BHK for sale · Kandivali West · 680 carpet · higher floor · 2.15 Cr neg</div>
+          <div class="q"><div class="qt">Kind of post?</div>
+            <div class="bar"><span>listing</span><span class="tr"><span class="fi" style="--v:.97;display:block"></span></span><span class="pc">0.97</span></div>
+            <div class="bar"><span>requirement</span><span class="tr"><span class="fi" style="--v:.02;display:block"></span></span><span class="pc">0.02</span></div></div>
+          <div class="q"><div class="qt">Deal?</div>
+            <div class="bar"><span>sale</span><span class="tr"><span class="fi" style="--v:.95;display:block"></span></span><span class="pc">0.95</span></div>
+            <div class="bar"><span>rent</span><span class="tr"><span class="fi" style="--v:.04;display:block"></span></span><span class="pc">0.04</span></div></div>
+          <div class="q"><div class="qt">Property?</div>
+            <div class="bar"><span>flat</span><span class="tr"><span class="fi" style="--v:.98;display:block"></span></span><span class="pc">0.98</span></div>
+            <div class="bar"><span>shop</span><span class="tr"><span class="fi" style="--v:.01;display:block"></span></span><span class="pc">0.01</span></div></div>
+          <p class="small" style="margin-top:16px">Example post and numbers are illustrative. The real run: 9,723 posts, 7.49 million tokens, US$0.32.</p>
+        </div></div>
+        <div class="reveal" style="margin-top:40px">
+          <span class="label">The one-month deep read · DeepSeek V4.1 Flash · 1 h 38 min · US$3.49</span>
+          <div class="funnel">
+            <div class="fstep f1"><b class="num">21,023</b><span>messages in 51 broker groups</span></div>
+            <div class="fstep f2"><b class="num">6,164</b><span>unique posts</span></div>
+            <div class="fstep f3"><b class="num">10,143</b><span>structured rows: 8,978 listings, 880 requirements</span></div>
+            <div class="fstep f4"><b>1 market</b><span>registers, playbooks, a daily feed</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insights">
+      <div class="shell reveal"><div class="core"><div class="stat num">11 : 1</div><p>Listing posts to requirement posts. Buyers are the scarce side, so the broker who holds the buyers holds the deal.</p></div></div>
+      <div class="shell reveal d1"><div class="core"><div class="stat num">97%</div><p>of one Kandivali group's 758 posts were repeats. Her ten noisiest groups were muted, on her yes, the same morning.</p></div></div>
+      <div class="shell reveal"><div class="core"><div class="stat num"><span class="cs-plus">+</span>9%</div><p>Borivali West 2 BHK resale asks over Kandivali West: ₹33,333 against ₹30,545 per carpet sq ft (65 and 94 quotes).</p></div></div>
+      <div class="shell reveal d1"><div class="core"><div class="stat num">19 : 1</div><p>Malad shop-sale listings to shop-sale buyers. Oversupplied. Borivali shop rent sits at 3 : 1.</p></div></div>
+    </div>
+    <p class="small reveal" style="margin-top:14px">WhatsApp prices are asking quotes, not closed deals. The model treats them that way, and every guess sits in an assumption register that the team tests.</p>
+
+    <div class="feeds reveal">
+      <div class="feed"><b>Registers</b><span>42 open requirements, 18 own listings, 212 contacts, 51 groups</span></div>
+      <div class="feed"><b>7 playbooks</b><span>new requirement in, new listing in, whom to call, which groups to mute</span></div>
+      <div class="feed"><b>A daily signal feed</b><span>drops 56% of unique posts as noise, keeps about 10 act-now items</span></div>
+      <div class="feed"><b>An offline market map</b><span>8,627 listings and 1,265 requirements on one page</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="voice" class="voice">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>06 · Adoption</span>
+    <h2 class="reveal d1" style="max-width:18ch">She did not learn Claude. Claude learned <em>Gujarati</em>.</h2>
+    <div class="prose reveal d2">
+      <p>Adoption is the real product. A dashboard asks the user to come to the tool. A voice note goes to the user, in the app she already lives in, in the language she thinks in. New technology spreads at the speed of the least technical person who has to use it, so we built for her speed.</p>
+    </div>
+    <div class="pipe">
+      <div class="pstep reveal"><b>English master</b><span>Claude writes the brief and the decisions</span></div>
+      <div class="pstep reveal d1"><b>Gujarati script</b><span>rewritten for the ear, not translated word for word</span></div>
+      <div class="pstep reveal d2"><b>Back-translation</b><span>translated back to English to catch drift</span></div>
+      <div class="pstep reveal d1"><b>ElevenLabs v4</b><span>voiced with emotion tags</span><div class="wave" aria-hidden="true"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.6s"></i></div></div>
+      <div class="pstep reveal d2"><b>Scribe v2 listens</b><span>fails the file if a line is missing or a tag is read aloud</span></div>
+      <div class="pstep reveal d3"><b>WhatsApp voice note</b><span>lands like any message from family</span></div>
+    </div>
+    <div class="vgrid">
+      <div class="shell reveal"><div class="core">
+        <span class="label">Emotion tags, in the script itself</span>
+        <div class="script gu" style="margin-top:14px" lang="gu">
+          <div><span class="t">[warmly]</span>બોરીવલી વેસ્ટ. એસ.વી. રોડ.</div>
+          <div><span class="t s">[softly]</span>ખુલ્લો તડકો અને શહેરનો નજારો, બધું તમારું.</div>
+          <div><span class="t x">[excited]</span>ફક્ત એક કરોડ અઢાર લાખ, નેગોશિએબલ.</div>
+        </div>
+        <p class="trans">"Borivali West. S.V. Road. / Open sunlight and city views, all yours. / Just one crore eighteen lakh, negotiable."</p>
+      </div></div>
+      <div class="shell reveal d1"><div class="core">
+        <span class="label">The 18-minute decision loop</span>
+        <div class="clock"><b>8:48</b><span class="small" style="color:#D6CEC0">a 4½-minute brief asks five yes/no questions</span></div>
+        <div class="clock"><b>9:06</b><span class="small" style="color:#D6CEC0">her whole reply, in one line</span></div>
+        <div class="reply"><span class="rp">1 - <span class="na">na</span></span> / <span class="rp">2 - <span class="na">na</span></span> / <span class="rp">3 - <span class="na">na</span></span> / <span class="rp">4 - <span class="ha">ha</span></span> / <span class="rp">5 - <span class="ha">ha</span></span></div>
+        <p style="color:#E4DDD0;font-size:16px;margin-top:10px">No to all three ideas that would speak to other brokers for her. Yes to a daily 8:30 AM audio, and to muting her ten noisiest groups, done 22 minutes later. For now Claude is her back office, not her voice, and the product respects that.</p>
+      </div></div>
+    </div>
+    <div class="vfacts">
+      <div class="shell reveal"><div class="core"><b>24 min</b><span>from linking her WhatsApp to her first Gujarati brief</span></div></div>
+      <div class="shell reveal d1"><div class="core"><b>5</b><span>Gujarati audios on day one, plus the plan as a video in Gujarati and Hindi</span></div></div>
+      <div class="shell reveal d2"><div class="core"><b class="num">$0.07</b><span>about what one minute of voice costs</span></div></div>
+      <div class="shell reveal d3"><div class="core"><b>8:30 AM</b><span>a daily brief in Gujarati from 5 December. One morning missed so far.</span></div></div>
+    </div>
+    <div class="shell bug reveal"><div class="core">
+      <span class="label">Bug we shipped, then fixed</span>
+      <p>The first brief stopped at 2 minutes 24 seconds. A silent limit in the voice service cut it, so she heard 3 of 10 ideas. Fix: scripts go in chunks under 900 characters, and a speech-to-text check listens to the end of every file before it is sent.</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="ad">
+  <div class="wrap">
+    <div class="split">
+      <div class="sticky">
+        <span class="eyebrow reveal"><i></i>07 · The ad</span>
+        <h2 class="reveal d1">A cinematic ad in 49 minutes. The better one cost <em>₹0</em>.</h2>
+        <div class="prose reveal d2">
+          <p>That evening her partner posted a three-minute phone walkthrough of a new mandate: a 1 BHK on S.V. Road, Borivali West, with nine short lines of text. At 8 PM I handed it to Claude: make a cinematic ad that makes people want to buy, with the firm's branding, and a message ready to forward.</p>
+        </div>
+        <p class="adlesson reveal">One honest line from the client beat seven AI clips. Real footage is proof. AI footage is a claim. In property, proof sells.</p>
+      </div>
+      <div>
+        <div class="tl">
+          <div class="tli reveal"><time>8:00 PM</time><span class="pt"></span><div><b>The brief</b><span>One phone video, nine lines of text, one sentence of intent.</span></div></div>
+          <div class="tli reveal"><time>8:49 PM</time><span class="pt"></span><div><b>v1 posted · US$2.97</b><span>Six AI camera moves, each started from a real frame of the flat (Veo 3.1 Fast; seven renders, because one came out as the bathroom), a Lyria music bed and a Hinglish voice.</span></div></div>
+          <div class="tli hot reveal"><time>9:02 PM</time><span class="pt"></span><div><b>Her feedback, four words</b><span class="quote">"Pl use orignal video"</span></div></div>
+          <div class="tli reveal"><time>9:21 PM</time><span class="pt"></span><div><b>v2 posted · US$0</b><span>Same cards, voice and music, re-cut on the real footage. No new model calls.</span></div></div>
+          <div class="tli reveal"><time>10:24 PM</time><span class="pt"></span><div><b>v3 built in English and Gujarati · US$0.13</b><span>Eight voice lines per language, each timed to its own shot. Gujarati cards rendered in a headless browser, because the usual Python image library breaks Gujarati letters.</span></div></div>
+        </div>
+        <div class="vs">
+          <div class="shell reveal"><div class="core"><img src="../assets/ai-view.jpg" alt="AI camera move generated from a real frame of the flat" loading="lazy"><span class="label">v1 · AI camera move</span><p>Made by Veo from one real frame.</p></div></div>
+          <div class="shell reveal d1"><div class="core"><img src="../assets/real-view.jpg" alt="The same view from the real walkthrough footage" loading="lazy"><span class="label">v2 · Real footage</span><p>The flat as it is. What she asked for.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="players" style="margin-top:72px">
+      <div class="reveal"><div class="shell phone"><div class="core"><video src="../assets/ad-english.mp4" poster="../assets/ad-english-poster.jpg" controls playsinline preload="none" aria-label="English version of the ad"></video></div></div><p class="cap small">English · 22-second preview</p></div>
+      <div class="reveal d1"><div class="shell phone"><div class="core"><video src="../assets/ad-gujarati.mp4" poster="../assets/ad-gujarati-poster.jpg" controls playsinline preload="none" aria-label="Gujarati version of the ad"></video></div></div><p class="cap small"><span class="gu">ગુજરાતી</span> · 22-second preview</p></div>
+    </div>
+
+    <div class="shell mc reveal"><div class="core">
+      <div class="mcgrid">
+        <div>
+          <span class="eyebrow"><i></i>Mass customisation</span>
+          <h3 style="font-size:clamp(28px,3vw,40px);margin-top:16px">One master asset, cut for every person.</h3>
+          <ul class="mcl">
+            <li>The same 30-second ad, voiced per language: Hinglish, English and Gujarati today. A new language is eight lines of script, a few card captions and one run.</li>
+            <li>Every message opens with the person's name and their own greeting.</li>
+            <li>A tap-to-chat link opens WhatsApp with "I am interested" already typed. The buyer only presses send.</li>
+            <li>Sent one by one through the guard, never as a blast. WhatsApp bans numbers for bulk sends.</li>
+            <li>Every file stays 1080 × 1920 and under WhatsApp's 16 MB limit, so it plays inline and forwards cleanly.</li>
+          </ul>
+          <span class="status"><i></i>Three languages built · per-person sends start when the contact list arrives</span>
+        </div>
+        <div>
+          <span class="label">What three people would receive</span>
+          <div class="fan" style="margin-top:12px">
+            <div class="msg"><b>Jai Shree Krishna, Mehul bhai.</b> New in the market, a 1 BHK on S.V. Road… <span class="tag">Gujarati video</span></div>
+            <div class="msg"><b>Jai Swaminarayan, Hetal ben.</b> New in the market, a 1 BHK on S.V. Road… <span class="tag">Gujarati video</span></div>
+            <div class="msg"><b>Har Har Shambhu, Rohan ji.</b> A new 1 BHK on S.V. Road, Borivali West… <span class="tag">English video</span></div>
+          </div>
+          <p class="small" style="margin-top:12px">Names are examples.</p>
+          <div class="costline"><span>v1 US$2.97</span><span>v2 US$0</span><span>v3 US$0.13</span><span>All in ≈ ₹290</span></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section id="since" style="background:linear-gradient(#F6F1E7,#F1EADD)">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>08 · Days two and three</span>
+    <h2 class="reveal d1" style="max-width:22ch">Day two built a marketing loop. Day three went looking for <em>money</em>.</h2>
+    <div class="after">
+      <div class="shell reveal"><div class="core">
+        <span class="label">05 Dec · The marketing loop · US$3.44</span>
+        <h3>Every ad now starts with market data and ends in a ledger.</h3>
+        <ul>
+          <li>A rental listing was read against the WhatsApp market first: 38 requests for this kind of flat in 30 days, a median budget of ₹34,000, 3.3 listings competing for each request.</li>
+          <li>Two English ads test one idea each (more space, or ready to move in). Each carries its own tap-to-chat link, so a reply shows which ad won. There is a Gujarati cut too. Cost: US$0.11, all real footage.</li>
+          <li>A ₹5,000 Meta lead-ads plan (₹500 a day for 10 days, plus GST), sent to her as a 1 min 50 s Gujarati audio.</li>
+          <li>Her voice notes added two facts to a second ad within the hour, for US$0.04.</li>
+          <li>Then I typed one instruction: make her forward the ads herself, one step at a time. Claude now coaches. It does not post.</li>
+        </ul>
+        <div class="zero"><span>5 assets · US$9.46</span><span>leads 0</span><span>revenue ₹0</span></div>
+      </div></div>
+      <div class="shell reveal d1"><div class="core">
+        <span class="label">06 Dec · Five deals · US$0.61</span>
+        <h3>Her own listings and clients, matched against the whole market.</h3>
+        <p>The market side: 16,178 listings and requests, from 9,270 fresh messages (72 hours) plus 45 days of history.</p>
+        <div class="dfun">
+          <div><b class="num">43</b><span>of the firm's own listings and clients</span></div>
+          <div><b class="num">40</b><span>had a possible match</span></div>
+          <div><b class="num">5</b><span>deals worth a call today</span></div>
+        </div>
+        <p>Qwen3-235B pulled the fields out, code matched area, size and price, and DeepSeek V3.2 judged each pair. Claude read every finalist post in full, because the cheap judge was confidently wrong more than once. It also caught a broker's post and the firm's own ad quoting different rents for the same flat, and asked instead of guessing.</p>
+        <p>The plan reached the team as a 3-minute Gujarati voice note. The calls and visits belong to the firm's assistant and a family member, not to me or Claude. Brokerage if all five close: ₹758,000 to ₹773,000, assuming 1% of a sale and one month's rent.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="models" style="background:linear-gradient(#F6F1E7,#F1EADD)">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>09 · The worker bees</span>
+    <h2 class="reveal d1" style="max-width:20ch">The bees are open-weight, and mostly <em>Chinese</em>.</h2>
+    <div class="prose reveal d2"><p>The rule was simple. The cheapest model that wins a small test on real messages gets the job. Every call went through one OpenRouter key, with data collection turned off.</p></div>
+    <div class="models">
+      <div class="shell reveal"><div class="core"><span class="label">Alibaba</span><h3>Qwen3-235B</h3><p>Field extraction for the morning read and the daily brief. In a 20-message test it found 42 items to DeepSeek V3.2's 41, and was cheaper and faster.</p><div class="mstats"><span>2,196 calls</span><span>6.6M tokens</span><span>US$2.65</span></div></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="label">DeepSeek</span><h3>DeepSeek V3.2</h3><p>People and follow-up summaries across 126 of her chats. It won a 5-chat test on Gujarati detail, and flagged 41 follow-ups she owed.</p><div class="mstats"><span>153 calls</span><span>0.6M tokens</span><span>US$0.16</span></div></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="label">DeepSeek</span><h3>DeepSeek V4.1 Flash</h3><p>The one-month deep read, 15 posts per call. In a pilot it got the locality right 100% of the time and the price 93%.</p><div class="mstats"><span>634 calls</span><span>6.3M tokens</span><span>US$3.49</span></div></div></div>
+    </div>
+    <div class="rej">
+      <div class="shell reveal"><div class="core"><span class="label">Tested and dropped</span><p><span class="strike">GLM 5.3 Flash</span>: low accuracy. <span class="strike">MiniMax M3.1 Flash</span>: 83% wrong in the test. Cheap only counts if it is right.</p></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="label">The estimate we got wrong</span><p>The deep read was estimated at US$0.34 and cost US$3.49. The model thinks before it answers, and thinking is billed. A US$5 hard cap in code held. Now every estimate comes from a paid 1% pilot first.</p></div></div>
+    </div>
+    <p class="prose reveal" style="margin-top:28px">Next: an open-weight extraction bee in a 30-minute live loop. Open weights also leave a door open: the same model can later run on hardware in the office, so client chats never leave the building.</p>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>10 · What it cost</span>
+    <h2 class="reveal d1" style="max-width:22ch">US$15.96 in three days. Day one was 75% of it, and most of that went on <em>reading</em>.</h2>
+    <div class="shell reveal" style="margin-top:36px;max-width:760px"><div class="core">
+      <span class="label">Model spend by day · US$</span>
+      <div class="cbar"><div class="n">4 Dec<span>market read, voice, the ad</span></div><div class="tr"><div class="fi read" style="--v:1.000"></div></div><div class="v">11.91</div></div>
+      <div class="cbar"><div class="n">5 Dec<span>marketing loop</span></div><div class="tr"><div class="fi read" style="--v:0.289"></div></div><div class="v">3.44</div></div>
+      <div class="cbar"><div class="n">6 Dec<span>five-deal scan</span></div><div class="tr"><div class="fi read" style="--v:0.051"></div></div><div class="v">0.61</div></div>
+    </div></div>
+    <div class="cost">
+      <div class="reveal">
+        <span class="label">Day one, by model · US$</span>
+        <div class="split2" aria-hidden="true"><i style="width:56%;background:var(--navy)"></i><i style="width:44%;background:var(--clay)"></i></div>
+        <div class="legend" style="margin-bottom:12px"><span><i style="background:var(--navy);border-radius:3px"></i>Reading the market: $6.67 (56%)</span><span><i style="background:var(--clay);border-radius:3px"></i>Voice and video: $5.24 (44%)</span></div>
+        <div class="cbar"><div class="n">DeepSeek V4.1 Flash<span>one-month deep read</span></div><div class="tr"><div class="fi read" style="--v:1"></div></div><div class="v">3.49</div></div>
+        <div class="cbar"><div class="n">Veo 3.1 Fast<span>7 clip renders</span></div><div class="tr"><div class="fi make" style="--v:.802"></div></div><div class="v">2.80</div></div>
+        <div class="cbar"><div class="n">Qwen3-235B<span>field extraction</span></div><div class="tr"><div class="fi read" style="--v:.760"></div></div><div class="v">2.65</div></div>
+        <div class="cbar"><div class="n">ElevenLabs v4<span>every voice, 4 languages</span></div><div class="tr"><div class="fi make" style="--v:.681"></div></div><div class="v">2.38</div></div>
+        <div class="cbar"><div class="n">Jev 1.13<span>sorting, 8.7M tokens</span></div><div class="tr"><div class="fi read" style="--v:.105"></div></div><div class="v">0.37</div></div>
+        <div class="cbar"><div class="n">DeepSeek V3.2<span>people summaries</span></div><div class="tr"><div class="fi read" style="--v:.047"></div></div><div class="v">0.16</div></div>
+        <div class="cbar"><div class="n">Lyria 3<span>music bed</span></div><div class="tr"><div class="fi make" style="--v:.011"></div></div><div class="v">0.04</div></div>
+        <div class="cbar"><div class="n">Scribe v2<span>listening checks</span></div><div class="tr"><div class="fi make" style="--v:.006"></div></div><div class="v">0.02</div></div>
+        <div class="ctot"><span>Total, 3,006 ledger lines</span><b class="num">$11.91</b></div>
+      </div>
+      <div class="reveal d1">
+        <div class="shell"><div class="core">
+          <span class="label">Day one, by job</span>
+          <table>
+            <thead><tr><th>Job</th><th class="r">US$</th><th class="r">≈ ₹</th></tr></thead>
+            <tbody>
+              <tr><td>Market read, morning lane</td><td class="r">2.64</td><td class="r">245</td></tr>
+              <tr><td>One-month deep read</td><td class="r">3.49</td><td class="r">325</td></tr>
+              <tr><td>The property ad, all versions</td><td class="r">3.10</td><td class="r">288</td></tr>
+              <tr><td>Plan videos, 3 languages</td><td class="r">1.04</td><td class="r">97</td></tr>
+              <tr><td>Gujarati briefs and checks</td><td class="r">1.10</td><td class="r">103</td></tr>
+              <tr><td>Daily brief test run</td><td class="r">0.38</td><td class="r">35</td></tr>
+              <tr><td>People lane</td><td class="r">0.16</td><td class="r">15</td></tr>
+              <tr><td><b>Total</b></td><td class="r"><b>11.91</b></td><td class="r"><b>1,108</b></td></tr>
+            </tbody>
+          </table>
+          <p class="small" style="margin-top:16px">Claude Code itself, Opus 5.5 with its Sonnet and Haiku helpers, ran on a flat Claude subscription, so its tokens are not in this bill. 22 million tokens went through the cheap models. Rupees at ₹93 per US$ (20 Nov 2026).</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guardrails" style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>11 · Guardrails</span>
+    <h2 class="reveal d1">What Claude is <em>not</em> allowed to do.</h2>
+    <div class="guards">
+      <div class="shell reveal"><div class="core"><div class="no"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#7A3819" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>Post anywhere else</h3><p>From her account it posts only in the firm's own group, and every message starts "Claude:". No broker groups, no strangers.</p></div></div>
+      <div class="shell reveal d1"><div class="core"><div class="no"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#7A3819" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>Blast</h3><p>One item per 30 seconds, three per 30 minutes, nothing from midnight to 8 AM. WhatsApp bans numbers that bulk-send.</p></div></div>
+      <div class="shell reveal d2"><div class="core"><div class="no"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#7A3819" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>Open a chat</h3><p>Opening a chat marks it read on her phone. Claude reads from the browser's storage instead, so her unread counts stay hers.</p></div></div>
+      <div class="shell reveal"><div class="core"><div class="no"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#7A3819" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>Speak for her unasked</h3><p>A message to another broker needs a named yes. On day one she said no to three such ideas, and none of them went.</p></div></div>
+      <div class="shell reveal d1"><div class="core"><div class="no"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#7A3819" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>Touch money or passwords</h3><p>No payments, no OTPs, no logins. Client data is stored only on the laptop, and model calls run with data collection off.</p></div></div>
+      <div class="shell reveal d2"><div class="core"><div class="no"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#7A3819" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>Trust a prompt with safety</h3><p>Each rule is a Python check that refuses the send, and every send is logged. A prompt can be argued with. A check cannot.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tools" style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>12 · The stack</span>
+    <h2 class="reveal d1">Tools used.</h2>
+    <div class="tools">
+      <div class="shell reveal"><div class="core"><span class="label">Orchestration</span><div class="tags"><span>Claude Code · Opus 5.5</span><span>Sonnet and Haiku helpers</span><span>Claude in Chrome</span><span>Scheduled tasks</span><span>Cursor, for a repo review</span><span>Codex, for brand art</span></div></div></div>
+      <div class="shell reveal d1"><div class="core"><span class="label">Models, via OpenRouter</span><div class="tags"><span>Jev 1.13 · TypeSafe</span><span>Qwen3-235B</span><span>DeepSeek V3.2</span><span>DeepSeek V4.1 Flash</span><span>ElevenLabs v4</span><span>ElevenLabs Scribe v2</span><span>Veo 3.1 Fast</span><span>Lyria 3</span></div></div></div>
+      <div class="shell reveal d2"><div class="core"><span class="label">Plumbing</span><div class="tags"><span>WhatsApp Web</span><span>Python</span><span>ffmpeg</span><span>Headless Chrome</span><span>git and GitHub</span><span>OneDrive</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="next" style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i></i>13 · Next, and what I learned</span>
+    <h2 class="reveal d1" style="max-width:20ch">The software is no longer the bottleneck. The follow-up <em>call</em> is.</h2>
+    <div class="next">
+      <ul class="nl reveal">
+        <li><span class="when live">Fixing</span><div><b>The 8:30 AM Gujarati brief</b><span>Ran late on 5 December and missed 6 December on a permission prompt. One click from me fixes it.</span></div></li>
+        <li><span class="when">Waiting · her</span><div><b>Forward the rental ad</b><span>Step 1 of 3: send video A to five broker groups herself.</span></div></li>
+        <li><span class="when">Waiting · team</span><div><b>Five deals, five calls</b><span>Owners named in the voice note. Claude drafts messages on request.</span></div></li>
+        <li><span class="when">Waiting · builder</span><div><b>The 4 BHK ad</b><span>Ready in two languages, held for the project's registration number and QR code.</span></div></li>
+        <li><span class="when">Next</span><div><b>The 30-minute loop</b><span>An open-weight bee reads new posts as they land.</span></div></li>
+        <li><span class="when">Then</span><div><b>My father's grocery store</b><span>Different business, same WhatsApp, same playbook.</span></div></li>
+      </ul>
+      <div class="lessons">
+        <div class="shell reveal"><div class="core"><span class="k">1</span><div><b>Meet people in their language and their app.</b><p>A Gujarati voice note beat any dashboard. She answered in 18 minutes.</p></div></div></div>
+        <div class="shell reveal d1"><div class="core"><span class="k">2</span><div><b>Judge before you generate.</b><p>Building is cheap now. Her four-word note was the most valuable input of the day.</p></div></div></div>
+        <div class="shell reveal d2"><div class="core"><span class="k">3</span><div><b>Cheap models read, the smart model thinks, code counts.</b><p>That split is why a full day of work cost less than a family dinner.</p></div></div></div>
+        <div class="shell reveal d3"><div class="core"><span class="k">4</span><div><b>Guards live in code.</b><p>Speed is nice. Not getting your mother's number banned is nicer.</p></div></div></div>
+        <div class="shell reveal"><div class="core"><span class="k">5</span><div><b>Scheduled is not the same as unattended.</b><p>Two mornings were lost to one permission prompt that nobody was awake to click.</p></div></div></div>
+        <div class="shell reveal d1"><div class="core"><span class="k">6</span><div><b>The last mile is still human.</b><p>Claude found five deals in 33 minutes. Whether they close depends on five phone calls.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <p class="big">Built with Claude Code.</p>
+      <p class="small" style="max-width:56ch">Every number here was counted by scripts from the project's own session transcripts, run logs and spend ledger, 04 to 08 December 2026. Family, client and broker names are left out on purpose. Market figures are asking quotes from WhatsApp, not closed deals.</p>
+    </div>
+    <p class="stamp">09.12.26 02:04 AM | Agentic Workforce [v5]</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  // dots: 35 new of 100
+  var d=document.getElementById('dots');
+  if(d){var order=[];for(var i=0;i<100;i++)order.push(i);
+    var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+    for(var j=99;j>0;j--){var k=Math.floor(rnd()*(j+1));var t=order[j];order[j]=order[k];order[k]=t;}
+    var uni={};for(var m=0;m<35;m++)uni[order[m]]=1;
+    var h='';for(var n=0;n<100;n++)h+='<i'+(uni[n]?' class="u"':'')+'></i>';d.innerHTML=h;}
+  // reveal
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add('in');}); }
+  // v2: no nav highlight; the nav scrolls away with the page.
+  // decision filters
+  var fb=document.querySelectorAll('.dfil .chip'),rows=document.querySelectorAll('.drow'),fw=null,fs=null;
+  function applyF(){var n=0;rows.forEach(function(r){var ok=(!fw||r.getAttribute('data-who')===fw)&&(!fs||r.getAttribute('data-st')===fs);r.hidden=!ok;if(ok)n++;});
+    document.querySelectorAll('.dday').forEach(function(d){var vis=d.querySelectorAll('.drow:not([hidden])').length;d.hidden=vis===0;});
+    fb.forEach(function(b){var f=b.getAttribute('data-f'),k=b.getAttribute('data-k');b.setAttribute('aria-pressed',(f==='all'&&!fw&&!fs)||(k==='w'&&f===fw)||(k==='s'&&f===fs)?'true':'false');});
+    var e=document.getElementById('dempty');if(e)e.hidden=n>0;}
+  fb.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f'),k=b.getAttribute('data-k');
+    if(f==='all'){fw=null;fs=null;}else if(k==='w'){fw=(fw===f)?null:f;}else{fs=(fs===f)?null:f;}applyF();});});
+  // hero video controls
+  var v=document.getElementById('heroVid'),snd=document.getElementById('snd');
+  var src={en:['../assets/ad-english.mp4','../assets/ad-english-poster.jpg'],gu:['../assets/ad-gujarati.mp4','../assets/ad-gujarati-poster.jpg']};
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){
+    var l=b.getAttribute('data-lang');document.querySelectorAll('[data-lang]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    v.poster=src[l][1];v.src=src[l][0];v.setAttribute('aria-label','Property ad made by Claude, '+(l==='en'?'English':'Gujarati')+' version');var p=v.play();if(p&&p.catch)p.catch(function(){});});});
+  snd.addEventListener('click',function(){v.muted=!v.muted;snd.setAttribute('aria-pressed',v.muted?'false':'true');snd.textContent=v.muted?'Sound on':'Sound off';if(!v.muted){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}});
+})();
+</script>
+
+<script>
+(function(){
+  var ASKS = [{"id": "gujju", "words": 2, "text": "Gujju audio", "zones": {"orch": "Planned an evening edition and left the morning files untouched.", "read": "Read the 955 broker posts that landed since the morning, against her open requirements.", "make": "Wrote the Gujarati script and voiced it.", "check": "Speech-to-text listened to the end of the file before it went out.", "guard": "Sent from my number, logged with who approved it."}, "landed": "An evening brief in Gujarati: two shops that fit a buyer's budget, two people waiting on her reply.", "stats": [["2", "my words"], ["955", "new broker posts read"], ["6:48 PM", "brief on her phone"]], "ratio": "478 posts read for every word I typed."}, {"id": "deals", "words": 10, "text": "find 5 opportunities where deals can be made and monetized", "zones": {"orch": "Read every finalist post in full, because the cheap judge was confidently wrong more than once.", "read": "Qwen3-235B pulled 16,178 listings and requests out of 9,270 fresh messages plus 45 days of history.", "make": "A 3-minute Gujarati voice note, with an owner named for each deal.", "check": "Code matched area, size and price. DeepSeek V3.2 judged each pair. Two posts quoting different rents for one flat became a question, not a guess.", "guard": "Calls and visits stay with her team. Claude drafts; it does not dial."}, "landed": "Five deals worth a call today, 33 minutes after the ask.", "stats": [["10", "my words"], ["16,178", "listings and requests sorted"], ["33 min", "until it landed"], ["US$0.61", "model spend"]], "ratio": "1,618 listings and requests sorted for every word I typed."}, {"id": "coach", "words": 13, "text": "make mom do it herself step by step 1 step at a time", "zones": {"orch": "Switched the job from doing to coaching.", "read": null, "make": "A one-step-at-a-time guide, in her own group.", "check": null, "guard": "Claude coaches; it does not post. She forwards."}, "landed": "Step 1 is still waiting. The last mile is human.", "stats": [["13", "my words"], ["3 steps", "sent one at a time"]], "ratio": ""}, {"id": "brief", "words": 17, "text": "Prepare a briefing audio in Gujurati in the style in an entertaining & engaging way for her", "zones": {"orch": "Turned the morning's reading into ten ideas for her.", "read": "Three cheap-model lanes had already read her market, her people and her rules.", "make": "A Gujarati script and voice, in her register.", "check": "No listen-back yet. A hidden length limit cut the audio at 2 min 24 s. This is the bug that added the speech-to-text check.", "guard": "Her history was read without opening a single chat, so not one blue tick changed on her phone."}, "landed": "The first Gujarati brief, on her phone 16 minutes later. She heard 3 of 10 ideas; the next brief recapped the rest.", "stats": [["17", "my words"], ["16 min", "until it landed"], ["3 of 10", "ideas she heard"]], "ratio": ""}];
+  var flow = document.querySelector('#leverage .cs-flow'); if(!flow) return;
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function render(a){
+    flow.querySelector('.cs-youq').textContent = '\u201C' + a.text + '\u201D';
+    flow.querySelector('.cs-youw b').textContent = a.words;
+    var zs = flow.querySelectorAll('.cs-zone');
+    zs.forEach(function(z, i){
+      var t = a.zones[z.getAttribute('data-zone')];
+      z.classList.add('cs-swap');
+      setTimeout(function(){
+        z.classList.toggle('cs-off', !t);
+        z.querySelector('.cs-zt').textContent = t || 'Not needed for this one.';
+        z.classList.remove('cs-swap');
+      }, 90 + i*70);
+    });
+    flow.querySelector('.cs-lt').textContent = a.landed;
+    var st = flow.querySelector('.cs-levstats'); st.setAttribute('data-n', a.stats.length); st.innerHTML = a.stats.map(function(s){return '<div><b class="num">'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('');
+    flow.querySelector('.cs-ratio').textContent = a.ratio;
+  }
+  document.querySelectorAll('#leverage .cs-ask').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-ask');
+      document.querySelectorAll('#leverage .cs-ask').forEach(function(x){x.setAttribute('aria-pressed', x===b ? 'true':'false');});
+      for (var i=0;i<ASKS.length;i++) if (ASKS[i].id===id) render(ASKS[i]);
+      if (window.innerWidth <= 900) { var y = flow.getBoundingClientRect().top + window.scrollY - 16; var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({top: y, behavior: rm ? 'auto' : 'smooth'}); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
