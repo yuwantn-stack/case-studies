@@ -491,6 +491,32 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
   section{padding:112px 0}
 }
 .cs-plus{-webkit-text-stroke:.05em currentColor}
+/* v4: Fable QC fixes */
+.fstep{flex-direction:column;align-items:flex-start;gap:2px}
+.fstep span{text-align:left}
+.vs .label{display:block}
+.after,.vgrid{align-items:start}
+.st{border-radius:14px}
+.who.run{background:#E9E4DA;color:#3E3830;white-space:nowrap}
+.stamp{white-space:nowrap}
+.meta{max-width:720px;grid-template-columns:auto auto auto;justify-content:start;column-gap:44px}
+.meta b{white-space:nowrap}
+@media (max-width:620px){.meta{grid-template-columns:minmax(0,1fr)}}
+.reply .rp{white-space:nowrap}
+.tli time{white-space:nowrap}
+.tli{grid-template-columns:80px 24px minmax(0,1fr)}
+.tl::before{left:105px}
+.status{border-radius:16px}
+.status i{flex:none}
+.rej{align-items:start}
+@media (max-width:620px){
+  .tli{grid-template-columns:72px 24px minmax(0,1fr)}
+  .tl::before{left:93px}
+}
+@media (max-width:600px){
+  .clock{flex-direction:column;align-items:flex-start;gap:2px}
+}
+@media (max-width:480px){.stamp{font-size:13px}}
 @media (max-width:620px){
   section{padding:60px 0}
   .shell{padding:5px}
@@ -936,7 +962,7 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
         <span class="label">The 18-minute decision loop</span>
         <div class="clock"><b>8:48</b><span class="small" style="color:#D6CEC0">a 4½-minute brief asks five yes/no questions</span></div>
         <div class="clock"><b>9:06</b><span class="small" style="color:#D6CEC0">her whole reply, in one line</span></div>
-        <div class="reply">1 - <span class="na">na</span> / 2 - <span class="na">na</span> / 3 - <span class="na">na</span> / 4 - <span class="ha">ha</span> / 5 - <span class="ha">ha</span></div>
+        <div class="reply"><span class="rp">1 - <span class="na">na</span></span> / <span class="rp">2 - <span class="na">na</span></span> / <span class="rp">3 - <span class="na">na</span></span> / <span class="rp">4 - <span class="ha">ha</span></span> / <span class="rp">5 - <span class="ha">ha</span></span></div>
         <p style="color:#E4DDD0;font-size:16px;margin-top:10px">No to all three ideas that would speak to other brokers for her. Yes to a daily 8:30 AM audio, and to muting her ten noisiest groups, done 22 minutes later. For now Claude is her back office, not her voice, and the product respects that.</p>
       </div></div>
     </div>
@@ -1168,9 +1194,9 @@ footer{padding:72px 0 64px;border-top:1px solid var(--hair2)}
   <div class="wrap">
     <div class="fgrid">
       <p class="big">Built with Claude Code.</p>
-      <p class="small" style="max-width:56ch">Every number here was counted by scripts from the project's own session transcripts, run logs and spend ledger, 04 to 06 December 2026. Family, client and broker names are left out on purpose. Market figures are asking quotes from WhatsApp, not closed deals.</p>
+      <p class="small" style="max-width:56ch">Every number here was counted by scripts from the project's own session transcripts, run logs and spend ledger, 04 to 08 December 2026. Family, client and broker names are left out on purpose. Market figures are asking quotes from WhatsApp, not closed deals.</p>
     </div>
-    <p class="stamp">06.12.26 08:22 PM | Claude × Mumbai Real Estate [v2]</p>
+    <p class="stamp">09.12.26 01:21 AM | Agentic Workforce [v4]</p>
   </div>
 </footer>
 
